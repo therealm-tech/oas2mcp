@@ -112,6 +112,11 @@
       "minimumReleaseAge": null
     },
     {
+      "description": "quay.io returns no release timestamp, so a release age would hold every Keycloak update pending forever. It is the identity provider of the end-to-end tests only: nothing ships it",
+      "matchDepNames": ["quay.io/keycloak/keycloak"],
+      "minimumReleaseAge": null
+    },
+    {
       "description": "mise reads the toolchain's versions from the `rust` image's tags rather than from static.rust-lang.org, so it never moves to a release whose builder image is not published yet",
       "matchManagers": ["mise"],
       "matchDepNames": ["rust"],
