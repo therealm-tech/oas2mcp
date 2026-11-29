@@ -1,6 +1,6 @@
 # oas2mcp
 
-![Version: 1.1.0](https://img.shields.io/badge/Version-1.1.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.0.2](https://img.shields.io/badge/AppVersion-1.0.2-informational?style=flat-square)
+![Version: 1.2.0](https://img.shields.io/badge/Version-1.2.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.1.0](https://img.shields.io/badge/AppVersion-1.1.0-informational?style=flat-square)
 
 Helm chart for [oas2mcp](https://github.com/therealm-tech/oas2mcp), which
 exposes an OpenAPI document as a Model Context Protocol (MCP) server. It deploys
@@ -10,7 +10,7 @@ transport.
 ## Installation
 
 ```bash
-helm install petstore oci://ghcr.io/therealm-tech/charts/oas2mcp --version 1.1.0 --set oas2mcp.openapi.url=https://petstore3.swagger.io/api/v3/openapi.json
+helm install petstore oci://ghcr.io/therealm-tech/charts/oas2mcp --version 1.2.0 --set oas2mcp.openapi.url=https://petstore3.swagger.io/api/v3/openapi.json
 ```
 
 The [project README](https://github.com/therealm-tech/oas2mcp/blob/main/README.md)

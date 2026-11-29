@@ -92,7 +92,7 @@ authentication, filtering, metrics and connecting an MCP client.
 ### Deployment
 
 ```bash
-helm install petstore oci://ghcr.io/therealm-tech/charts/oas2mcp --version 1.1.0 --set oas2mcp.openapi.url=https://petstore3.swagger.io/api/v3/openapi.json
+helm install petstore oci://ghcr.io/therealm-tech/charts/oas2mcp --version 1.2.0 --set oas2mcp.openapi.url=https://petstore3.swagger.io/api/v3/openapi.json
 ```
 
 See [Deploying on Kubernetes](https://oas2mcp.therealm.tech/guides/kubernetes/).
