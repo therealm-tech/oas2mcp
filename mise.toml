@@ -19,7 +19,7 @@ rust = { version = "1.100.1", components = [
 ], profile = "minimal" }
 task = "3.54.0"
 # The version trivy-action runs in `security` and `build`: one Trivy, one ruleset.
-trivy = "0.76.2"
+trivy = "0.77.0"
 
 [settings]
 lockfile = true
