@@ -25,9 +25,9 @@ jobs:
           persist-credentials: false
 
       - name: install the tools
-        uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78  # v5.3.0
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92  # v5.5.0
         with:
-          version: 2026.11.14
+          version: 2026.12.1
           cache: false
 
       - name: cache cargo build artifacts
@@ -48,9 +48,9 @@ jobs:
           persist-credentials: false
 
       - name: install the tools
-        uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78  # v5.3.0
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92  # v5.5.0
         with:
-          version: 2026.11.14
+          version: 2026.12.1
           cache: false
           install_args: rust task
 
@@ -72,9 +72,9 @@ jobs:
           persist-credentials: false
 
       - name: install the tools
-        uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78  # v5.3.0
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92  # v5.5.0
         with:
-          version: 2026.11.14
+          version: 2026.12.1
           cache: false
           install_args: node task
 
@@ -93,7 +93,7 @@ jobs:
       # `command` is what makes this possible: the Keycloak image has no default
       # CMD, so without it the container prints its usage and exits.
       keycloak:
-        image: quay.io/keycloak/keycloak:26.7.4@sha256:82a77884f3af238beab1e7afd63b5f530e1b5c0590bd7aa60b40a40463e29b2c
+        image: quay.io/keycloak/keycloak:26.8.2@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3
         command: start-dev
         env:
           KC_BOOTSTRAP_ADMIN_USERNAME: admin
@@ -107,9 +107,9 @@ jobs:
           persist-credentials: false
 
       - name: install the tools
-        uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78  # v5.3.0
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92  # v5.5.0
         with:
-          version: 2026.11.14
+          version: 2026.12.1
           cache: false
           install_args: python rust task
 
