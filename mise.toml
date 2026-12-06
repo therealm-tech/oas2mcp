@@ -18,7 +18,7 @@ rust = { version = "1.100.1", components = [
   "llvm-tools",
 ], profile = "minimal" }
 task = "3.55.0"
-# The version trivy-action runs in `security` and `build`: one Trivy, one ruleset.
+# The version trivy-action runs in `security` and `build` (`TRIVY_VERSION`): one Trivy, one ruleset.
 trivy = "0.77.0"
 
 [settings]

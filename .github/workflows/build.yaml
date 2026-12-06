@@ -55,6 +55,8 @@ permissions:
 
 env:
   IMAGE: ghcr.io/therealm-tech/oas2mcp
+  # renovate: datasource=github-releases depName=aquasecurity/trivy
+  TRIVY_VERSION: v0.77.0
 
 jobs:
   build:
@@ -123,6 +125,7 @@ jobs:
       - name: scan the image
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
         with:
+          version: ${{ env.TRIVY_VERSION }}
           input: /tmp/image.tar
           scanners: vuln,secret
           cache: true
@@ -145,6 +148,7 @@ jobs:
         # release pushes digests that no tag ever references.
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
         with:
+          version: ${{ env.TRIVY_VERSION }}
           input: /tmp/image.tar
           scanners: vuln,secret
           severity: HIGH,CRITICAL
