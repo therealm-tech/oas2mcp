@@ -1,5 +1,5 @@
 {{- define "oas2mcp.name" -}}
-{{- default .Chart.Name .Release.Name | trunc 63 | trimSuffix "-" -}}
+{{- default .Chart.Name .Values.oas2mcp.nameOverride | trunc 63 | trimSuffix "-" -}}
 {{- end -}}
 
 {{/*
