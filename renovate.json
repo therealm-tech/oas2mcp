@@ -45,15 +45,6 @@
       "versioningTemplate": "docker"
     },
     {
-      "description": "The Renovate image the workflow runs, e.g. `renovate-image: ghcr.io/renovatebot/renovate:45.13.1@sha256:…` in `renovate.yaml`: the `github-actions` manager does not read action inputs",
-      "customType": "regex",
-      "managerFilePatterns": ["/^\\.github/workflows/renovate\\.ya?ml$/"],
-      "matchStrings": [
-        "renovate-image: (?<depName>ghcr\\.io/renovatebot/renovate):(?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[a-f0-9]+)"
-      ],
-      "datasourceTemplate": "docker"
-    },
-    {
       "description": "Trivy release a workflow hands trivy-action, e.g. `# renovate: datasource=github-releases depName=aquasecurity/trivy` followed by `TRIVY_VERSION: v0.77.0`",
       "customType": "regex",
       "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
