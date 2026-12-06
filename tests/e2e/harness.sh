@@ -20,7 +20,7 @@ OAS2MCP="${OAS2MCP:-./target/debug/oas2mcp}"
 OAS2MCP_IMAGE="${OAS2MCP_IMAGE:-}"
 PYTHON="${PYTHON:-python3}"
 # renovate: datasource=docker depName=alpine/socat
-RELAY_IMAGE="alpine/socat:1.8.1.1@sha256:7f9a06753033f2b7de18edc2353f2c15153413d95a039163c6db270fc7a6c3b0"
+RELAY_IMAGE="alpine/socat:1.8.1.3@sha256:0e7fa20211dba39c1759e602901c4b0121a17ab626cdce7f2c001ad73a5f6771"
 
 # The port the image listens on, from its own `BIND_ADDR`.
 IMAGE_PORT=8000
