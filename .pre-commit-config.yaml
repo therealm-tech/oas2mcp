@@ -101,6 +101,13 @@ repos:
         files: ^charts/oas2mcp/
         pass_filenames: false
 
+      - id: chart-render
+        name: chart render tests
+        entry: tests/chart/render.sh
+        language: system
+        files: ^(charts/oas2mcp/|tests/chart/)
+        pass_filenames: false
+
       - id: helm-docs
         name: helm-docs
         entry: helm-docs --chart-search-root=charts
