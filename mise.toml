@@ -1,7 +1,7 @@
 min_version = "2026.11.10"
 
 [tools]
-"aqua:taiki-e/cargo-llvm-cov" = "0.9.2"
+"aqua:taiki-e/cargo-llvm-cov" = "0.9.3"
 # `scripts/release.sh` writes the version with `cargo set-version`.
 "cargo:cargo-edit" = "0.13.14"
 # Lets mise install cargo-edit as a prebuilt binary instead of compiling it.
