@@ -2,13 +2,9 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
   "timezone": "Europe/Paris",
-  "dependencyDashboard": {
-    "enabled": true,
-    "title": "Dependency dashboard"
-  },
+  "dependencyDashboard": { "enabled": false },
   "prConcurrentLimit": 0,
   "prHourlyLimit": 0,
-  "minimumReleaseAge": "3 days",
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": ["on monday"]
@@ -47,6 +43,14 @@
       "matchStrings": ["runner: (?<depName>ubuntu)-(?<currentValue>\\S+)"],
       "datasourceTemplate": "github-runners",
       "versioningTemplate": "docker"
+    },
+    {
+      "description": "Trivy release a workflow hands trivy-action, e.g. `# renovate: datasource=github-releases depName=aquasecurity/trivy` followed by `TRIVY_VERSION: v0.77.0`",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+TRIVY_VERSION: (?<currentValue>v\\S+)"
+      ]
     },
     {
       "description": "Images a shell script runs, pinned in a variable under a renovate comment",
@@ -108,15 +112,9 @@
       "groupName": "astro"
     },
     {
-      "description": "The Rust toolchain `mise.toml` pins and the Dockerfile's `rust` builder image stay on one version. Docker Hub gives the `rust` image no release timestamp (anonymous tag listing stops at 1000 tags), so a release age would hold it pending forever: the image's own publication, days after the toolchain's, is the delay",
+      "description": "The Rust toolchain `mise.toml` pins and the Dockerfile's `rust` builder image stay on one version",
       "matchDepNames": ["rust"],
-      "groupName": "rust",
-      "minimumReleaseAge": null
-    },
-    {
-      "description": "quay.io returns no release timestamp, so a release age would hold every Keycloak update pending forever. It is the identity provider of the end-to-end tests only: nothing ships it",
-      "matchDepNames": ["quay.io/keycloak/keycloak"],
-      "minimumReleaseAge": null
+      "groupName": "rust"
     },
     {
       "description": "mise reads the toolchain's versions from the `rust` image's tags rather than from static.rust-lang.org, so it never moves to a release whose builder image is not published yet",
@@ -132,12 +130,12 @@
       "groupName": "hadolint"
     },
     {
-      "description": "trivy-action runs its default Trivy, which is the one `mise.toml` pins for the pre-commit hook: one Trivy, one ruleset",
-      "matchDepNames": ["trivy", "aquasecurity/trivy-action"],
+      "description": "The Trivy `mise.toml` pins for the pre-commit hook and the one trivy-action runs through its `version` input stay on one release: one Trivy, one ruleset",
+      "matchDepNames": ["trivy", "aquasecurity/trivy", "aquasecurity/trivy-action"],
       "groupName": "trivy"
     },
     {
-      "description": "The config validator hook and the Renovate image the workflow runs come from the same Renovate release",
+      "description": "The config validator hook and the Renovate image the workflow runs stay on the same Renovate release",
       "matchDepNames": ["ghcr.io/renovatebot/renovate", "renovatebot/pre-commit-hooks"],
       "groupName": "renovate"
     },
