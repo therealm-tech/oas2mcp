@@ -58,4 +58,4 @@ jobs:
           # A PR opened with `GITHUB_TOKEN` triggers no workflow, so it would
           # arrive with no CI; the job's own token stays read-only.
           token: ${{ secrets.RENOVATE_TOKEN }}
-          renovate-image: ghcr.io/renovatebot/renovate:45.16.2@sha256:fe17ff673cbd219048865bbe55f9e813341cbb6ea3c3fed841494e72921ab1c7
+          renovate-image: ghcr.io/renovatebot/renovate:45.30.2@sha256:7215aa08c5882b90594b9925917f2e602139596b09c519674b35b3fd7749a1e7
