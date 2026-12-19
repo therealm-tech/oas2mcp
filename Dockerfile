@@ -4,7 +4,7 @@
 ARG CARGO_CHEF_VERSION=0.1.78
 
 # The Rust version is the one `mise.toml` pins: bump both together.
-FROM rust:1.100.1-trixie@sha256:81a87d0b3d296888fc77f27fa8cd09a17b211a77f029254cbd6e67d148ec4539 AS chef
+FROM rust:1.100.1-trixie@sha256:a3425cc9e3be1e8aca3742fa9d3e149779c8c53f444da067f6747d5d0d6af882 AS chef
 ARG CARGO_CHEF_VERSION
 WORKDIR /usr/local/src/oas2mcp
 # `musl-gcc` compiles the C in aws-lc-sys, ring and mimalloc for the musl
