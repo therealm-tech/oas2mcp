@@ -3,97 +3,97 @@
 lockfile_version = 4
 
 [[tools."aqua:taiki-e/cargo-llvm-cov"]]
-version = "0.9.3"
+version = "0.9.4"
 backend = "aqua:taiki-e/cargo-llvm-cov"
-specifiers = ["0.9.3"]
+specifiers = ["0.9.4"]
 
 [tools."aqua:taiki-e/cargo-llvm-cov"."platforms.linux-arm64"]
-checksum = "sha256:ebb05f7311eea2cf68d6197ad617364edeb7470d6f6b6d34b911a298adf6a9ae"
-url = "https://github.com/taiki-e/cargo-llvm-cov/releases/download/v0.9.3/cargo-llvm-cov-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/taiki-e/cargo-llvm-cov/releases/assets/829339753"
+checksum = "sha256:ec696360f94e7fca7ab941f4ac234edb5e6172c3132eff7fd6458b240f8d22b9"
+url = "https://github.com/taiki-e/cargo-llvm-cov/releases/download/v0.9.4/cargo-llvm-cov-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/taiki-e/cargo-llvm-cov/releases/assets/841177400"
 provenance = "github-attestations"
 
 [tools."aqua:taiki-e/cargo-llvm-cov"."platforms.linux-arm64-musl"]
-checksum = "sha256:564daf6502bcc503d8ed015cc6d072a88bc27440501ce8e36052359fe48a4b63"
-url = "https://github.com/taiki-e/cargo-llvm-cov/releases/download/v0.9.3/cargo-llvm-cov-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/taiki-e/cargo-llvm-cov/releases/assets/829339435"
+checksum = "sha256:b167ba9b715c7d250583b39e7f5c69ede91e68eafe0d40d2b447b13bb4278505"
+url = "https://github.com/taiki-e/cargo-llvm-cov/releases/download/v0.9.4/cargo-llvm-cov-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/taiki-e/cargo-llvm-cov/releases/assets/841176634"
 provenance = "github-attestations"
 
 [tools."aqua:taiki-e/cargo-llvm-cov"."platforms.linux-x64"]
-checksum = "sha256:101c2f4e78b964ee777cec857550d8d55d317547d9b7cc9aaff2245bd2046e17"
-url = "https://github.com/taiki-e/cargo-llvm-cov/releases/download/v0.9.3/cargo-llvm-cov-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/taiki-e/cargo-llvm-cov/releases/assets/829338576"
+checksum = "sha256:d01fe75620737e7319bedcee93cd3a44d312ed0c0702cff6d4ea3e1a1f98b482"
+url = "https://github.com/taiki-e/cargo-llvm-cov/releases/download/v0.9.4/cargo-llvm-cov-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/taiki-e/cargo-llvm-cov/releases/assets/841175572"
 provenance = "github-attestations"
 
 [tools."aqua:taiki-e/cargo-llvm-cov"."platforms.linux-x64-musl"]
-checksum = "sha256:e330b8010a981bb5114dc9b00321bf214c24f9c5e46f0668e417b00474e8e63d"
-url = "https://github.com/taiki-e/cargo-llvm-cov/releases/download/v0.9.3/cargo-llvm-cov-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/taiki-e/cargo-llvm-cov/releases/assets/829339400"
+checksum = "sha256:bbb821cd0a04d712d80a667724b86139373fdf534e51cdbf158ece6d90613267"
+url = "https://github.com/taiki-e/cargo-llvm-cov/releases/download/v0.9.4/cargo-llvm-cov-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/taiki-e/cargo-llvm-cov/releases/assets/841176731"
 provenance = "github-attestations"
 
 [tools."aqua:taiki-e/cargo-llvm-cov"."platforms.macos-arm64"]
-checksum = "sha256:02455a5028b7943585f22a351cd32c0159383761687cfb8d29ae26ce95ff3e37"
-url = "https://github.com/taiki-e/cargo-llvm-cov/releases/download/v0.9.3/cargo-llvm-cov-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/taiki-e/cargo-llvm-cov/releases/assets/829340419"
+checksum = "sha256:9e913b05b0c9760dd1149be824af3f57aa2f5123d546f6a15f200bd24f48ae21"
+url = "https://github.com/taiki-e/cargo-llvm-cov/releases/download/v0.9.4/cargo-llvm-cov-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/taiki-e/cargo-llvm-cov/releases/assets/841177591"
 provenance = "github-attestations"
 
 [tools."aqua:taiki-e/cargo-llvm-cov"."platforms.macos-x64"]
-checksum = "sha256:ad38ea2b3697ef4783b4920e0395d00b89a64b1399eb8d82da7b125442eb8e1d"
-url = "https://github.com/taiki-e/cargo-llvm-cov/releases/download/v0.9.3/cargo-llvm-cov-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/taiki-e/cargo-llvm-cov/releases/assets/829339700"
+checksum = "sha256:00bd9128d1212c7643f7a9251313999f38d4ffa0dc1de309b8a83e92b7c54683"
+url = "https://github.com/taiki-e/cargo-llvm-cov/releases/download/v0.9.4/cargo-llvm-cov-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/taiki-e/cargo-llvm-cov/releases/assets/841177816"
 provenance = "github-attestations"
 
 [tools."aqua:taiki-e/cargo-llvm-cov"."platforms.windows-x64"]
-checksum = "sha256:de4664a95d636e77d449c187a2a43513456a95d344d5055d65d10f4ef9a729b9"
-url = "https://github.com/taiki-e/cargo-llvm-cov/releases/download/v0.9.3/cargo-llvm-cov-x86_64-pc-windows-msvc.tar.gz"
-url_api = "https://api.github.com/repos/taiki-e/cargo-llvm-cov/releases/assets/829345191"
+checksum = "sha256:143edde62449357235268790a7a30577636d977100e37e5177b91ded2c84389f"
+url = "https://github.com/taiki-e/cargo-llvm-cov/releases/download/v0.9.4/cargo-llvm-cov-x86_64-pc-windows-msvc.tar.gz"
+url_api = "https://api.github.com/repos/taiki-e/cargo-llvm-cov/releases/assets/841179643"
 provenance = "github-attestations"
 
 [[tools.cargo-binstall]]
-version = "1.29.0"
+version = "1.31.0"
 backend = "aqua:cargo-bins/cargo-binstall"
-specifiers = ["1.29.0"]
+specifiers = ["1.31.0"]
 
 [tools.cargo-binstall."platforms.linux-arm64"]
-checksum = "sha256:3ddd9a4358e57f29c87ff212f42d045c5b26aa3a36b446ec413490e89e4693ae"
-url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.29.0/cargo-binstall-aarch64-unknown-linux-gnu.tgz"
-url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/804263051"
+checksum = "sha256:bfcb4a82e38fb8275dd314c26934e67f03bae51d4c92b1011af55676d943664b"
+url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.31.0/cargo-binstall-aarch64-unknown-linux-gnu.tgz"
+url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/911788997"
 provenance = "github-attestations"
 
 [tools.cargo-binstall."platforms.linux-arm64-musl"]
-checksum = "sha256:0c68315ba8b896fdcade22d1b570466a5c0f042bf16f7ca7f45a1cec6b47157f"
-url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.29.0/cargo-binstall-aarch64-unknown-linux-musl.tgz"
-url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/804263093"
+checksum = "sha256:73c7779ddadec62e9186622613e2ac6c3afa5501b7dfbbefe06c095e053a54b9"
+url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.31.0/cargo-binstall-aarch64-unknown-linux-musl.tgz"
+url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/911789099"
 provenance = "github-attestations"
 
 [tools.cargo-binstall."platforms.linux-x64"]
-checksum = "sha256:fdda1db5b611ff427c5ce072334ed07f6c804a6cef6eeb0e674c2bd97c69b18a"
-url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.29.0/cargo-binstall-x86_64-unknown-linux-gnu.tgz"
-url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/804263359"
+checksum = "sha256:1d847cf0f8ef1a8ef8fca22efd0a0978ef1f3d5e999e24b6b0f3b8570179c76a"
+url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.31.0/cargo-binstall-x86_64-unknown-linux-gnu.tgz"
+url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/911789821"
 provenance = "github-attestations"
 
 [tools.cargo-binstall."platforms.linux-x64-musl"]
-checksum = "sha256:c8e8f2b51819b8b58603d38419898a610b9e571182a3344afe5e728004c62609"
-url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.29.0/cargo-binstall-x86_64-unknown-linux-musl.tgz"
-url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/804263404"
+checksum = "sha256:de50c507b1af1c336d4d2f509af572a432a635d5555168d9990648a537ad4e1a"
+url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.31.0/cargo-binstall-x86_64-unknown-linux-musl.tgz"
+url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/911789878"
 provenance = "github-attestations"
 
 [tools.cargo-binstall."platforms.macos-arm64"]
-checksum = "sha256:f33afe9a60170a0c8771a72c1d007ec7893ac16fccf938ed876d2b132f6dbd2a"
-url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.29.0/cargo-binstall-aarch64-apple-darwin.zip"
-url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/804262986"
+checksum = "sha256:9dad838c85cd01419f0d8ad91c79a420f3e3d64ddaddd9fbed4187086540e6ea"
+url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.31.0/cargo-binstall-aarch64-apple-darwin.zip"
+url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/911788717"
 provenance = "github-attestations"
 
 [tools.cargo-binstall."platforms.macos-x64"]
-checksum = "sha256:8d48cf01932b414ca827e00c37b0aabcd583e3bed2d8aa0d0e860003dade4ea6"
-url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.29.0/cargo-binstall-x86_64-apple-darwin.zip"
-url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/804263255"
+checksum = "sha256:77012bc83ef535d485dc505f1f944aedd08773377fb1ff228c3a5658aae5154c"
+url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.31.0/cargo-binstall-x86_64-apple-darwin.zip"
+url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/911789613"
 provenance = "github-attestations"
 
 [tools.cargo-binstall."platforms.windows-x64"]
-checksum = "sha256:31ac80fa69a258bf7b763693af63273f2b5beb8b836427649f75b5d4a6b30a95"
-url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.29.0/cargo-binstall-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/804263304"
+checksum = "sha256:bcda6107df07f74dd6bcf9163aedff2368e68dcbbe16c19af7df4b677ec8864d"
+url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.31.0/cargo-binstall-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/911789675"
 provenance = "github-attestations"
 
 [[tools."cargo:cargo-edit"]]
@@ -149,117 +149,117 @@ url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/496546
 provenance = "github-attestations"
 
 [[tools.helm]]
-version = "4.3.2"
+version = "4.3.3"
 backend = "aqua:helm/helm"
-specifiers = ["4.3.2"]
+specifiers = ["4.3.3"]
 
 [tools.helm."platforms.linux-arm64"]
-checksum = "sha256:df31cb61680ef728f82c770e5280dd565617bee6b039d37e85c677288be4bbb0"
-url = "https://get.helm.sh/helm-v4.3.2-linux-arm64.tar.gz"
+checksum = "sha256:4df87b2eb63600185b960efb3eb16524e4cc50a0165555943639fae4ca462637"
+url = "https://get.helm.sh/helm-v4.3.3-linux-arm64.tar.gz"
 
 [tools.helm."platforms.linux-arm64-musl"]
-checksum = "sha256:df31cb61680ef728f82c770e5280dd565617bee6b039d37e85c677288be4bbb0"
-url = "https://get.helm.sh/helm-v4.3.2-linux-arm64.tar.gz"
+checksum = "sha256:4df87b2eb63600185b960efb3eb16524e4cc50a0165555943639fae4ca462637"
+url = "https://get.helm.sh/helm-v4.3.3-linux-arm64.tar.gz"
 
 [tools.helm."platforms.linux-x64"]
-checksum = "sha256:d1c0278d46beab79582d7e50f5b3dc206944ba8e577cde618513fd07daa53983"
-url = "https://get.helm.sh/helm-v4.3.2-linux-amd64.tar.gz"
+checksum = "sha256:6cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656"
+url = "https://get.helm.sh/helm-v4.3.3-linux-amd64.tar.gz"
 
 [tools.helm."platforms.linux-x64-musl"]
-checksum = "sha256:d1c0278d46beab79582d7e50f5b3dc206944ba8e577cde618513fd07daa53983"
-url = "https://get.helm.sh/helm-v4.3.2-linux-amd64.tar.gz"
+checksum = "sha256:6cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656"
+url = "https://get.helm.sh/helm-v4.3.3-linux-amd64.tar.gz"
 
 [tools.helm."platforms.macos-arm64"]
-checksum = "sha256:6f3421de3a8cc2ac578c8cfb33b8edde290dde2871bc1bab12e24f2e5caeaa90"
-url = "https://get.helm.sh/helm-v4.3.2-darwin-arm64.tar.gz"
+checksum = "sha256:f9159afca8952e25e7fd4f9b74b07cb402b11a6c38c5366f930cfd2ef27f5462"
+url = "https://get.helm.sh/helm-v4.3.3-darwin-arm64.tar.gz"
 
 [tools.helm."platforms.macos-x64"]
-checksum = "sha256:9e0068e9ae18c441d27388190ee7f53ae65eba44bfe910b40bdac44c4b51fa71"
-url = "https://get.helm.sh/helm-v4.3.2-darwin-amd64.tar.gz"
+checksum = "sha256:5507653dc84c6df03802241446486777b421737ea15cf16f5bc59db8b31244fe"
+url = "https://get.helm.sh/helm-v4.3.3-darwin-amd64.tar.gz"
 
 [tools.helm."platforms.windows-x64"]
-checksum = "sha256:03af0db72f7ba1108065365a21e2a9e581a6fdf9fd8191156373e17aab75e4dc"
-url = "https://get.helm.sh/helm-v4.3.2-windows-amd64.tar.gz"
+checksum = "sha256:b2cba65f8ec3de4f35ce499a1ea09774568cf8bca1b61569ef52bc67c5b8f011"
+url = "https://get.helm.sh/helm-v4.3.3-windows-amd64.tar.gz"
 
 [[tools.helm-docs]]
-version = "1.15.1"
+version = "1.16.1"
 backend = "aqua:norwoodj/helm-docs"
-specifiers = ["1.15.1"]
+specifiers = ["1.16.1"]
 
 [tools.helm-docs."platforms.linux-arm64"]
-checksum = "sha256:fdaa292e52579a70b12af9c88c8c43707099d8d7fe924200c8cd762170d759e0"
+checksum = "sha256:22775fcd3853585d6c7b34fd081212f97092f530e0f0f2a41b1b73492cae92a7"
 checksum_source = "mise-versions"
-url = "https://github.com/norwoodj/helm-docs/releases/download/v1.15.1/helm-docs_1.15.1_Linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/norwoodj/helm-docs/releases/assets/817928561"
+url = "https://github.com/norwoodj/helm-docs/releases/download/v1.16.1/helm-docs_1.16.1_Linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/norwoodj/helm-docs/releases/assets/894365386"
 
 [tools.helm-docs."platforms.linux-arm64-musl"]
-checksum = "sha256:fdaa292e52579a70b12af9c88c8c43707099d8d7fe924200c8cd762170d759e0"
+checksum = "sha256:22775fcd3853585d6c7b34fd081212f97092f530e0f0f2a41b1b73492cae92a7"
 checksum_source = "mise-versions"
-url = "https://github.com/norwoodj/helm-docs/releases/download/v1.15.1/helm-docs_1.15.1_Linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/norwoodj/helm-docs/releases/assets/817928561"
+url = "https://github.com/norwoodj/helm-docs/releases/download/v1.16.1/helm-docs_1.16.1_Linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/norwoodj/helm-docs/releases/assets/894365386"
 
 [tools.helm-docs."platforms.linux-x64"]
-checksum = "sha256:cf91a800baa3da3443ffb0842317b0f9d2ecffb2deb598ddefd2bc53cd634b88"
+checksum = "sha256:cb5c16ef31b591c4cfe9c11ff164ec4df9edb9f62c479bfac32749a6af496f8a"
 checksum_source = "mise-versions"
-url = "https://github.com/norwoodj/helm-docs/releases/download/v1.15.1/helm-docs_1.15.1_Linux_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/norwoodj/helm-docs/releases/assets/817928654"
+url = "https://github.com/norwoodj/helm-docs/releases/download/v1.16.1/helm-docs_1.16.1_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/norwoodj/helm-docs/releases/assets/894365395"
 
 [tools.helm-docs."platforms.linux-x64-musl"]
-checksum = "sha256:cf91a800baa3da3443ffb0842317b0f9d2ecffb2deb598ddefd2bc53cd634b88"
+checksum = "sha256:cb5c16ef31b591c4cfe9c11ff164ec4df9edb9f62c479bfac32749a6af496f8a"
 checksum_source = "mise-versions"
-url = "https://github.com/norwoodj/helm-docs/releases/download/v1.15.1/helm-docs_1.15.1_Linux_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/norwoodj/helm-docs/releases/assets/817928654"
+url = "https://github.com/norwoodj/helm-docs/releases/download/v1.16.1/helm-docs_1.16.1_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/norwoodj/helm-docs/releases/assets/894365395"
 
 [tools.helm-docs."platforms.macos-arm64"]
-checksum = "sha256:078ae652e092f684d581dfebe87c382aecfb497f035f0368d0c51cb232748f99"
+checksum = "sha256:73e4d69902c5386382d3375bd9251dc1fa84d3629e0654054bf63857b69cf982"
 checksum_source = "mise-versions"
-url = "https://github.com/norwoodj/helm-docs/releases/download/v1.15.1/helm-docs_1.15.1_Darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/norwoodj/helm-docs/releases/assets/817928658"
+url = "https://github.com/norwoodj/helm-docs/releases/download/v1.16.1/helm-docs_1.16.1_Darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/norwoodj/helm-docs/releases/assets/894365293"
 
 [tools.helm-docs."platforms.macos-x64"]
-checksum = "sha256:99a934d18f03beefe95bc4f11a8160f1fbb503eb347b35836fe80e77e0fef9e4"
+checksum = "sha256:1f8c9fe953ae4ea9f8819f14e645512603e19705fe428251cd00530a9a4add0b"
 checksum_source = "mise-versions"
-url = "https://github.com/norwoodj/helm-docs/releases/download/v1.15.1/helm-docs_1.15.1_Darwin_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/norwoodj/helm-docs/releases/assets/817928646"
+url = "https://github.com/norwoodj/helm-docs/releases/download/v1.16.1/helm-docs_1.16.1_Darwin_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/norwoodj/helm-docs/releases/assets/894365298"
 
 [tools.helm-docs."platforms.windows-x64"]
-checksum = "sha256:0476d3bd8877a5884d204f8129a5a633ce45b2ed4008d546d98a5427a55b621f"
+checksum = "sha256:efa5e78900955186fceeffbf54a08f6f4b872466e289e5ed48a070ff1de1df14"
 checksum_source = "mise-versions"
-url = "https://github.com/norwoodj/helm-docs/releases/download/v1.15.1/helm-docs_1.15.1_Windows_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/norwoodj/helm-docs/releases/assets/817928558"
+url = "https://github.com/norwoodj/helm-docs/releases/download/v1.16.1/helm-docs_1.16.1_Windows_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/norwoodj/helm-docs/releases/assets/894365392"
 
 [[tools.node]]
-version = "26.14.0"
+version = "26.15.1"
 backend = "core:node"
-specifiers = ["26.14.0"]
+specifiers = ["26.15.1"]
 
 [tools.node."platforms.linux-arm64"]
-checksum = "sha256:206121672327663b8b41d73a3a72bd412f4e5d336aad55cbdb3abe4af06787c7"
-url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-arm64.tar.gz"
+checksum = "sha256:445cbe20f8dd106dabd470c81bcb0f7758684dac81dc2b68dffcb8af6de927b5"
+url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-linux-arm64.tar.gz"
 
 [tools.node."platforms.linux-arm64-musl"]
-checksum = "sha256:3102e33c2381663ffe9fca5627d3ded194e3bb7aaf28ca23426155491baa1d69"
-url = "https://unofficial-builds.nodejs.org/download/release/v26.14.0/node-v26.14.0-linux-arm64-musl.tar.gz"
+checksum = "sha256:27d40f7d5b93efedd7af56fc00ee1e4646ff0a33f6593d627c1c3b1ea6bfd28f"
+url = "https://unofficial-builds.nodejs.org/download/release/v26.15.1/node-v26.15.1-linux-arm64-musl.tar.gz"
 
 [tools.node."platforms.linux-x64"]
-checksum = "sha256:a7fa9204c3f21869de0e3e6658ad8fbd119ade99de373d5791c3b72a7f34341c"
-url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-x64.tar.gz"
+checksum = "sha256:1866b4e5a0116e006cdffd40c32980429760613406df18fa5e8900efd0a662cd"
+url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-linux-x64.tar.gz"
 
 [tools.node."platforms.linux-x64-musl"]
-checksum = "sha256:fc9dc1fe503d016738415448e8514d163a2db632ba10a96185bfc618f401520c"
-url = "https://unofficial-builds.nodejs.org/download/release/v26.14.0/node-v26.14.0-linux-x64-musl.tar.gz"
+checksum = "sha256:efee4f064dca7445b102877948808658147747db940a8fa0b786c64c543e37a4"
+url = "https://unofficial-builds.nodejs.org/download/release/v26.15.1/node-v26.15.1-linux-x64-musl.tar.gz"
 
 [tools.node."platforms.macos-arm64"]
-checksum = "sha256:1c65aaa7d4f1a86e3448f09c536ea45f6e23e2ef472390eee080e9a8deb9a1fe"
-url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-darwin-arm64.tar.gz"
+checksum = "sha256:61736b6519adcc3142aba5a7cffe0763cd750f96b58a27ea4c95f109d9fe6515"
+url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-darwin-arm64.tar.gz"
 
 [tools.node."platforms.macos-x64"]
-checksum = "sha256:beb83702da2b17cef03a9b714ece776ccdc4cc424c21d6403e4f5d12d9a74ce8"
-url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-darwin-x64.tar.gz"
+checksum = "sha256:e03baed9ebdf74d98987bff133984d3546458ace517fe6669c6e995ff0c61a32"
+url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-darwin-x64.tar.gz"
 
 [tools.node."platforms.windows-x64"]
-checksum = "sha256:3a86e25cddbf8d669289f91130c59ba6b0d4a0f4726a5a1d85f26ea50806920c"
-url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-win-x64.zip"
+checksum = "sha256:d2547f11d5f9b9d227c73ae32ce7c47ea9acfdf1fe77421268909c5e0c37de1e"
+url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-x64.zip"
 
 [[tools.pre-commit]]
 version = "4.7.0"
@@ -303,43 +303,43 @@ url = "https://github.com/pre-commit/pre-commit/releases/download/v4.7.0/pre-com
 url_api = "https://api.github.com/repos/pre-commit/pre-commit/releases/assets/637459099"
 
 [[tools.python]]
-version = "3.15.2"
+version = "3.15.3"
 backend = "core:python"
-specifiers = ["3.15.2"]
+specifiers = ["3.15.3"]
 
 [tools.python."platforms.linux-arm64"]
-checksum = "sha256:dac9832fe240524c092015b99ed76fcef1a32a096d744fcb39eafa980d1a0ffa"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.15.2+20261124-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz"
+checksum = "sha256:f3cc37a6c2bc9e6e7b1dbae6c4b831a9c40721e06030b8421d0dc1669057e46d"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3+20261215-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.linux-arm64-musl"]
-checksum = "sha256:64786e91bbd687c003c3e6b3dc4a616bc379164dd923f3b38745af650df1eca6"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.15.2+20261124-aarch64-unknown-linux-musl-install_only_stripped.tar.gz"
+checksum = "sha256:2ca6e2a02ce0f06589fc91051ab65773478adbb2c56965a56bf0c497cdf1fb86"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3+20261215-aarch64-unknown-linux-musl-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.linux-x64"]
-checksum = "sha256:d94bcba1ca1c63f591fa63109c3eeaacc76ee6796844ac7bdf2ae10715646f05"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.15.2+20261124-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+checksum = "sha256:8b24d2ebd7326059c68fabc9101526523421fc54b3a56e89e77b113111677da5"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3+20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.linux-x64-musl"]
-checksum = "sha256:2f3a1407f26d14938b592de39195e0de78de501268beac14dbc8be3b14b9c6e4"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.15.2+20261124-x86_64-unknown-linux-musl-install_only_stripped.tar.gz"
+checksum = "sha256:f0b0ada5cc7612acc12affb55c4d184cc9b412de15b9abb6945259015f281662"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3+20261215-x86_64-unknown-linux-musl-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.macos-arm64"]
-checksum = "sha256:2cc8874f034f7a0deff879530020108ebe6d318f5e8c6689673a866ab5fb7fdc"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.15.2+20261124-aarch64-apple-darwin-install_only_stripped.tar.gz"
+checksum = "sha256:84b278fa787bc1df60ca98b94e717170ac663718e63e0babaa5777d152578646"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3+20261215-aarch64-apple-darwin-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.macos-x64"]
-checksum = "sha256:f076837c5fb804e6f200841c3be3b2050633f7e19ea97934f81fd9727ada6b71"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.15.2+20261124-x86_64-apple-darwin-install_only_stripped.tar.gz"
+checksum = "sha256:db6b7cd50c3ef04829f2d188d1ca78c4c3a5779f3dc9818229d83d08686ad198"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3+20261215-x86_64-apple-darwin-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.windows-x64"]
-checksum = "sha256:547cdbb844edc425b235513fdf0267f64e8e59c8f484527bb7ef92d3aad91dd9"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.15.2+20261124-x86_64-pc-windows-msvc-install_only_stripped.tar.gz"
+checksum = "sha256:54093039080d089b12c3f769ce81cbe7f5b1508de1b228acd9f336d5d41d01ae"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3+20261215-x86_64-pc-windows-msvc-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [[tools.rust]]
