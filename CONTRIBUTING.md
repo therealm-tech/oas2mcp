@@ -43,9 +43,11 @@ task setup
 ```
 
 `task setup` installs the documentation site's dependencies and the git hooks,
-and a shell with mise activated reruns it on entering the repository;
-`task --list` shows the other tasks. Docker is the one prerequisite mise does
-not cover, needed only by the end-to-end suite.
+and deploys the agent skills [`pollen.yaml`](pollen.yaml) declares into
+`.claude/skills/` and `.agents/skills/`: declare a skill there to add it. A
+shell with mise activated reruns it on entering the repository. `task --list`
+shows the other tasks. Docker is the one prerequisite mise does not cover,
+needed only by the end-to-end suite.
 
 A working setup builds and passes the unit tests:
 
