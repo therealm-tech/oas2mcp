@@ -89,6 +89,13 @@ container_is_healthy() {
   [ "$(docker inspect --format '{{.State.Health.Status}}' "$server")" = healthy ]
 }
 
+relay_is_listening() {
+  local port
+  for port in "$@"; do
+    docker exec "$relay" nc -z 127.0.0.1 "$port" || return 1
+  done
+}
+
 # Run oas2mcp from the image. It shares the network namespace of a relay on a
 # bridge network: `localhost` there forwards to the host's Keycloak, which keeps
 # the issuer every token names, and the API's name is the relay's DNS alias.
@@ -103,6 +110,9 @@ start_image() {
       socat TCP-LISTEN:$keycloak_port,fork,reuseaddr TCP:host.docker.internal:$keycloak_port &
       exec socat TCP-LISTEN:$API_PORT,fork,reuseaddr TCP:host.docker.internal:$API_PORT" \
     >/dev/null
+  # `docker run` returns before socat listens, and oas2mcp exits when its first
+  # request is refused.
+  wait_for "the relay" 30 relay_is_listening "$keycloak_port" "$API_PORT"
   # The image's own HEALTHCHECK command, only probed more often.
   docker run --detach --name "$server" --network "container:$relay" \
     --health-interval 1s \
