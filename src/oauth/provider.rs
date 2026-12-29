@@ -249,7 +249,7 @@ impl TokenProvider {
         match &config.client_auth {
             // HTTP Basic, as recommended by RFC 6749 §2.3.1.
             ClientAuth::Secret(secret) => {
-                request = request.basic_auth(&config.client_id, Some(secret));
+                request = request.basic_auth(&config.client_id, Some(secret.expose()));
             }
             // RFC 7523 §2.2. `client_id` duplicates the assertion's `iss` and is
             // not required by the RFC, but several providers reject the request

@@ -15,6 +15,7 @@ mod oauth;
 mod openapi;
 mod pagination;
 mod rename;
+mod secret;
 mod server;
 mod telemetry;
 #[cfg(test)]

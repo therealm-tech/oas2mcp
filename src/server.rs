@@ -34,6 +34,7 @@ use crate::openapi::Spec;
 use crate::openapi::prune::prune;
 use crate::pagination;
 use crate::rename::{RenameConfig, ToolRenamer};
+use crate::secret::Secret;
 use crate::telemetry::{Metrics, Outcome};
 use crate::tools::{Param, ParamLocation, ToolSpec, build_tools};
 
@@ -1031,17 +1032,21 @@ fn resolve_base_url(spec: &Spec, cli: &Cli) -> anyhow::Result<Url> {
     bail!("no usable base URL: the OpenAPI `servers` list is empty or relative; pass --base-url")
 }
 
-/// Parse `Name: Value` header strings from the CLI into a [`HeaderMap`].
-pub(crate) fn parse_headers(raw: &[String]) -> anyhow::Result<HeaderMap> {
+/// Parse `Name: Value` header strings from the CLI into a [`HeaderMap`]. An
+/// entry often holds a credential, so an error names its position instead of
+/// quoting it.
+pub(crate) fn parse_headers(raw: &[Secret]) -> anyhow::Result<HeaderMap> {
     let mut headers = HeaderMap::new();
-    for entry in raw {
+    for (index, entry) in raw.iter().enumerate() {
+        let position = index + 1;
         let (name, value) = entry
+            .expose()
             .split_once(':')
-            .with_context(|| format!("header `{entry}` is not in `Name: Value` form"))?;
+            .with_context(|| format!("header #{position} is not in `Name: Value` form"))?;
         let name = HeaderName::from_bytes(name.trim().as_bytes())
-            .with_context(|| format!("invalid header name in `{entry}`"))?;
+            .with_context(|| format!("header #{position} has an invalid name"))?;
         let value = HeaderValue::from_str(value.trim())
-            .with_context(|| format!("invalid header value in `{entry}`"))?;
+            .with_context(|| format!("header #{position} (`{name}`) has an invalid value"))?;
         headers.insert(name, value);
     }
     Ok(headers)
@@ -1986,12 +1991,8 @@ paths:
     #[test]
     fn a_header_with_two_sources_is_refused() {
         let headers = |raw: &[&str]| {
-            parse_headers(
-                &raw.iter()
-                    .map(std::string::ToString::to_string)
-                    .collect::<Vec<_>>(),
-            )
-            .expect("valid headers")
+            parse_headers(&raw.iter().copied().map(Secret::from).collect::<Vec<_>>())
+                .expect("valid headers")
         };
         let names = |raw: &[&str]| {
             parse_header_names(
@@ -2051,6 +2052,18 @@ paths:
         let server = OpenApiServer::from_spec(&spec, &cli, None, Metrics::disabled())
             .expect("server builds");
         assert!(server.upstream_token.is_some());
+    }
+
+    #[test]
+    fn a_malformed_header_is_reported_without_its_value() {
+        for entry in ["Authorization Bearer hunter2", "X-Token: hunter2\u{1}"] {
+            let error = parse_headers(&[Secret::from("X-Ok: 1"), Secret::from(entry)])
+                .expect_err("the second header is malformed");
+
+            let message = format!("{error:#}");
+            assert!(message.contains("header #2"), "{message}");
+            assert!(!message.contains("hunter2"), "{message}");
+        }
     }
 
     #[test]
