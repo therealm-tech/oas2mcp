@@ -230,29 +230,27 @@ trivy image oas2mcp:dev --severity HIGH,CRITICAL --ignore-unfixed
 [`scripts/release.sh`](scripts/release.sh), which bumps the version files,
 regenerates what derives from them, commits and tags on an up-to-date `main`,
 then asks before pushing. The app (`vX.Y.Z`) and the chart (`chart-X.Y.Z`)
-version independently; release either, or both:
+version independently, one per run. Name the artefact, then give a version or
+`--major`, `--minor` or `--patch`:
 
 ```bash
-task release -- 1.1.0
+task release -- app --minor
 ```
 
 ```bash
-task release -- --chart 1.2.0
+task release -- chart 1.4.0
 ```
 
-```bash
-task release -- 1.1.0 --chart 1.2.0
-```
-
+A bump flag is refused on a pre-release, whose next version only you can tell.
 Add `--dry-run` to see what would change. A chart release points `appVersion`
-at the app released in the same run, or else at the latest `vX.Y.Z`
-(`--app-version` picks another), and pins the `helm install` commands of the
-docs to a stable chart. Run `task release -- --help` for the rest.
+at the latest stable `vX.Y.Z` (`--app-version` picks another), so release the
+app first when both move, and pins the `helm install` commands of the docs to
+a stable chart. Run `task release -- --help` for the rest.
 
-Pushing is what publishes: the tags trigger
-[`release`](.github/workflows/release.yaml) and
+Pushing is what publishes: the tag triggers
+[`release`](.github/workflows/release.yaml) or
 [`chart`](.github/workflows/chart.yaml). Any answer but `y`, or no terminal,
-leaves the commit and tags local and prints the push command. The push
+leaves the commit and tag local and prints the push command. The push
 lands on `main` without a pull request, which only a repository admin may
 do: the ruleset on `main` lets admins bypass it for this. Both workflows
 refuse a tag that disagrees with the committed version, so a hand-made tag

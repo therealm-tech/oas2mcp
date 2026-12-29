@@ -63,11 +63,11 @@ jobs:
         run: |
           committed="$(sed -n 's/^version:[[:space:]]*//p' "$CHART_DIR/Chart.yaml" | tr -d "\"'")"
           if [ "$committed" != "$VERSION" ]; then
-            echo "::error::Chart.yaml version is $committed but the release says $VERSION. Cut chart releases with \`task release -- --chart\` so the two stay in step."
+            echo "::error::Chart.yaml version is $committed but the release says $VERSION. Cut chart releases with \`task release -- chart\` so the two stay in step."
             exit 1
           fi
           if [[ "$VERSION" != *-* ]] && ! grep -qF "oas2mcp --version $VERSION " README.md; then
-            echo "::error::README.md does not install chart $VERSION. Cut chart releases with \`task release -- --chart\` so the two stay in step."
+            echo "::error::README.md does not install chart $VERSION. Cut chart releases with \`task release -- chart\` so the two stay in step."
             exit 1
           fi
 
