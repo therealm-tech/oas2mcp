@@ -201,6 +201,12 @@ impl TokenConfig {
             .cloned()
             .with_context(|| format!("{prefix}-client-id is required with {prefix}-token-url"))?;
 
+        crate::http::warn_on_plaintext(
+            &format!("{prefix}-token-url"),
+            &flags.token_url,
+            "read the client credential and the tokens",
+        );
+
         // Both assertions — client authentication and the §2.1 grant — address
         // the same authorization server for the same short window.
         let assertion_audience = flags

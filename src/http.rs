@@ -10,6 +10,7 @@ use std::fs;
 
 use anyhow::{Context as _, bail};
 use reqwest::Certificate;
+use url::{Host, Url};
 
 use crate::cli::Cli;
 
@@ -56,6 +57,28 @@ pub fn client(cli: &Cli) -> anyhow::Result<reqwest::Client> {
         .context("building the HTTP client")
 }
 
+/// Warn when the URL `flag` holds is reached in clear over a network: whoever
+/// sits on the path reads or replaces what it carries.
+pub fn warn_on_plaintext(flag: &str, url: &Url, exposes: &str) {
+    if is_plaintext(url) {
+        tracing::warn!(
+            host = url.host_str().unwrap_or("-"),
+            "{flag} is an http:// URL: anyone on the network path can {exposes}. Use https://"
+        );
+    }
+}
+
+/// Whether `url` is `http://` to anything but this machine.
+fn is_plaintext(url: &Url) -> bool {
+    let loopback = match url.host() {
+        Some(Host::Domain(domain)) => domain == "localhost" || domain.ends_with(".localhost"),
+        Some(Host::Ipv4(address)) => address.is_loopback(),
+        Some(Host::Ipv6(address)) => address.is_loopback(),
+        None => false,
+    };
+    url.scheme() == "http" && !loopback
+}
+
 #[cfg(test)]
 mod tests {
     use clap::Parser as _;
@@ -88,6 +111,18 @@ gpg0QXMxyWnjLJlYIpB9z4CDr4TZIpkqgw==
     fn cli_from(args: &[&str]) -> Cli {
         Cli::try_parse_from(std::iter::once("oas2mcp").chain(args.iter().copied()))
             .expect("CLI parses")
+    }
+
+    #[test]
+    fn only_http_beyond_this_machine_is_plaintext() {
+        let plaintext = |url: &str| is_plaintext(&Url::parse(url).expect("valid URL"));
+
+        assert!(plaintext("http://idp.example.com/token"));
+        assert!(plaintext("http://10.0.0.1/token"));
+        assert!(!plaintext("https://idp.example.com/token"));
+        assert!(!plaintext("http://localhost:8080/token"));
+        assert!(!plaintext("http://127.0.0.1:8080/token"));
+        assert!(!plaintext("http://[::1]:8080/token"));
     }
 
     #[test]

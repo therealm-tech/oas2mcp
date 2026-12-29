@@ -252,6 +252,11 @@ fn parse_rules(raw: &[String]) -> anyhow::Result<Vec<RoleRule>> {
 async fn load_jwks(cli: &Cli, inbound: &InboundArgs) -> anyhow::Result<Option<JwkSet>> {
     let bytes = match (&inbound.inbound_jwks_url, &inbound.inbound_jwks_file) {
         (Some(url), _) => {
+            crate::http::warn_on_plaintext(
+                "--inbound-jwks-url",
+                url,
+                "swap the keys and forge the callers' tokens",
+            );
             tracing::debug!(%url, "fetching JWKS for JWT verification");
             let client = crate::http::client(cli).context("building the JWKS HTTP client")?;
             client

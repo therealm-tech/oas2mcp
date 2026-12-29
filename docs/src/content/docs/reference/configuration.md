@@ -78,4 +78,5 @@ document.
 Configuration resolves CLI flags → environment variables → defaults, and every
 option is settable through its environment variable. When the base URL is not
 passed explicitly, the first absolute entry of the document's `servers` list is
-used.
+used. An `http://` token or JWKS URL logs a warning at startup, unless it points
+at the local machine.
