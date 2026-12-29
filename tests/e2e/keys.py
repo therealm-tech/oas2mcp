@@ -37,7 +37,7 @@ def b64url(value: int) -> str:
 def certificate(key: rsa.RSAPrivateKey) -> x509.Certificate:
     """A self-signed certificate: Keycloak's `client-jwt` takes the key in one."""
     name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "oas2mcp-e2e")])
-    now = datetime.datetime.now(datetime.timezone.utc)
+    now = datetime.datetime.now(datetime.UTC)
     return (
         x509.CertificateBuilder()
         .subject_name(name)
@@ -52,7 +52,7 @@ def certificate(key: rsa.RSAPrivateKey) -> x509.Certificate:
 
 def tls(out: str, hosts: list[str]) -> None:
     """A CA, and a server certificate it signs for `hosts`."""
-    now = datetime.datetime.now(datetime.timezone.utc)
+    now = datetime.datetime.now(datetime.UTC)
     ca_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     leaf_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     ca_name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "oas2mcp-e2e CA")])
@@ -77,9 +77,15 @@ def tls(out: str, hosts: list[str]) -> None:
         .add_extension(x509.BasicConstraints(ca=True, path_length=0), True)
         .add_extension(
             x509.KeyUsage(
-                digital_signature=False, content_commitment=False, key_encipherment=False,
-                data_encipherment=False, key_agreement=False, key_cert_sign=True,
-                crl_sign=True, encipher_only=False, decipher_only=False,
+                digital_signature=False,
+                content_commitment=False,
+                key_encipherment=False,
+                data_encipherment=False,
+                key_agreement=False,
+                key_cert_sign=True,
+                crl_sign=True,
+                encipher_only=False,
+                decipher_only=False,
             ),
             True,
         )
@@ -126,8 +132,14 @@ def main() -> int:
     write(os.path.join(out, "signing-key.pem"), private_pem(key), 0o600)
 
     numbers = key.public_key().public_numbers()
-    jwk = {"kty": "RSA", "use": "sig", "alg": "RS256", "kid": kid,
-           "n": b64url(numbers.n), "e": b64url(numbers.e)}
+    jwk = {
+        "kty": "RSA",
+        "use": "sig",
+        "alg": "RS256",
+        "kid": kid,
+        "n": b64url(numbers.n),
+        "e": b64url(numbers.e),
+    }
     write(os.path.join(out, "jwks.json"), json.dumps({"keys": [jwk]}, indent=2))
 
     spki = key.public_key().public_bytes(

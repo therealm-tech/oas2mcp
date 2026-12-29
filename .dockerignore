@@ -11,6 +11,8 @@
 /scripts
 **/node_modules
 **/__pycache__
+**/.venv
+**/.ruff_cache
 **/*.log
 *.md
 .pre-commit-config.yaml

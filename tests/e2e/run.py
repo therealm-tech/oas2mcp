@@ -12,7 +12,7 @@ script mints assertions with the matching private key. That leaves Keycloak as t
 only container, which is what lets the whole thing run as a single GitHub Actions
 service.
 
-Usage: run.py  (expects Keycloak, the API and oas2mcp already up — see harness.py)
+Usage: run.py  (expects Keycloak, the API and oas2mcp already up — see harness.sh)
 """
 
 import json
@@ -39,8 +39,8 @@ _failures: list[str] = []
 _passed = 0
 
 
-def check(name: str, condition: bool, detail: str = "") -> bool:
-    """Record one assertion, keep going either way."""
+def check(name: str, condition: object, detail: str = "") -> bool:
+    """Record one assertion on the truth of `condition`, keep going either way."""
     global _passed
     if condition:
         _passed += 1
@@ -48,7 +48,7 @@ def check(name: str, condition: bool, detail: str = "") -> bool:
     else:
         _failures.append(f"{name}{f' — {detail}' if detail else ''}")
         print(f"  FAIL {name}{f' — {detail}' if detail else ''}")
-    return condition
+    return bool(condition)
 
 
 def assertion(subject: str, *, roles=("admin",), audience=None, lifetime=300, jti=None) -> str:
@@ -97,7 +97,9 @@ def mcp_http(
     `host` forges the `Host` header; urllib only synthesises one when the request
     carries none.
     """
-    body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params or {}}).encode()
+    body = json.dumps(
+        {"jsonrpc": "2.0", "id": 1, "method": method, "params": params or {}}
+    ).encode()
     request = urllib.request.Request(MCP, data=body, method="POST")
     request.add_header("content-type", "application/json")
     request.add_header("accept", "application/json, text/event-stream")
@@ -159,11 +161,19 @@ def main() -> int:
     alice = assertion("oneaccess-alice")
     names = tool_names(alice)
     check("the protected OpenAPI document was fetched", names != [], f"tools: {names}")
-    check("every operation became a tool", names == ["createPet", "getPets", "whoami"], f"tools: {names}")
+    check(
+        "every operation became a tool",
+        names == ["createPet", "getPets", "whoami"],
+        f"tools: {names}",
+    )
 
     print("\n=== delegation: the API sees the end user, not the service account ===")
     result = call_tool("getPets", alice)
-    check("alice's call succeeds", not result.get("isError") and result.get("payload"), result.get("text", result.get("rpc_error", ""))[:200])
+    check(
+        "alice's call succeeds",
+        not result.get("isError") and result.get("payload"),
+        result.get("text", result.get("rpc_error", ""))[:200],
+    )
     check(
         "the result carries the upstream body as structuredContent",
         result.get("structured"),
@@ -199,7 +209,11 @@ def main() -> int:
 
     print("\n=== role-based tool access, from the relayed assertion's claims ===")
     check("alice (admin) sees every tool", tool_names(alice) == ["createPet", "getPets", "whoami"])
-    check("bob (reader) sees only the read tools", tool_names(bob) == ["getPets", "whoami"], f"{tool_names(bob)}")
+    check(
+        "bob (reader) sees only the read tools",
+        tool_names(bob) == ["getPets", "whoami"],
+        f"{tool_names(bob)}",
+    )
     denied = call_tool("createPet", bob, {"body": {"name": "Sneaky"}})
     check("bob cannot call the write tool", "rpc_error" in denied, str(denied)[:160])
 
@@ -223,7 +237,9 @@ def main() -> int:
     # never reach Keycloak at all. The cache is keyed on the caller identity, not
     # on the assertion, which is the right call — but it means this check only
     # means anything on a cold entry.
-    wrong = assertion("oneaccess-dave", roles=("reader",), audience="https://somewhere-else.example/")
+    wrong = assertion(
+        "oneaccess-dave", roles=("reader",), audience="https://somewhere-else.example/"
+    )
     result = call_tool("getPets", wrong)
     check(
         "an assertion for another audience is rejected",
@@ -244,11 +260,19 @@ def main() -> int:
     # `whoami` is public, so an anonymous client gets in and sees it alone. Calling
     # anything else is what challenges it: it follows the challenge to the
     # resource metadata and finds where to get a token there.
-    check("an anonymous client sees only the public tool", tool_names("") == ["whoami"], f"{tool_names('')}")
+    check(
+        "an anonymous client sees only the public tool",
+        tool_names("") == ["whoami"],
+        f"{tool_names('')}",
+    )
     status, headers = mcp_http(method="tools/call", params={"name": "createPet", "arguments": {}})
     challenge = headers.get("WWW-Authenticate", headers.get("www-authenticate", ""))
     check("an anonymous call to a private tool gets a 401", status == 401, f"HTTP {status}")
-    metadata_url = challenge.split('resource_metadata="', 1)[-1].rstrip('"') if "resource_metadata=" in challenge else ""
+    metadata_url = (
+        challenge.split('resource_metadata="', 1)[-1].rstrip('"')
+        if "resource_metadata=" in challenge
+        else ""
+    )
     check("the challenge points at the resource metadata", metadata_url != "", challenge)
     if metadata_url:
         metadata = get_json(metadata_url)
@@ -260,7 +284,11 @@ def main() -> int:
         )
     status, headers = mcp_http(token="not.a.jwt")
     challenge = headers.get("WWW-Authenticate", headers.get("www-authenticate", ""))
-    check("an invalid token is challenged as such", status == 401 and 'error="invalid_token"' in challenge, f"HTTP {status}: {challenge}")
+    check(
+        "an invalid token is challenged as such",
+        status == 401 and 'error="invalid_token"' in challenge,
+        f"HTTP {status}: {challenge}",
+    )
 
     print(f"\n{'=' * 62}")
     if _failures:

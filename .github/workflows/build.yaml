@@ -228,7 +228,7 @@ jobs:
         with:
           version: 2026.12.4
           cache: false
-          install_args: python task
+          install_args: python task uv
 
       - name: download the scanned image
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2

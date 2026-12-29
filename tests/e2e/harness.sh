@@ -18,7 +18,6 @@ API_PORT="${API_PORT:-8443}"
 MCP_PORT="${MCP_PORT:-8765}"
 OAS2MCP="${OAS2MCP:-./target/debug/oas2mcp}"
 OAS2MCP_IMAGE="${OAS2MCP_IMAGE:-}"
-PYTHON="${PYTHON:-python3}"
 # renovate: datasource=docker depName=alpine/socat
 RELAY_IMAGE="alpine/socat:1.8.1.3@sha256:c20bdf9720e300a0bf4995b28f795e45ff76ad1ad154a659e8e5f4e8e91e9ef6"
 
@@ -41,6 +40,7 @@ API_URL="https://$api_host:$API_PORT"
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 root="$(cd "$here/../.." && pwd)"
 cd "$root"
+python="$here/.venv/bin/python"
 
 logs="$(mktemp -d)"
 pids=()
@@ -139,7 +139,7 @@ echo "== generating the keys"
 # Fresh keys per run, never committed: the signing key's public half goes into the
 # realm and the JWKS, the TLS ones serve the sandbox API under a throwaway CA.
 # Everything lives in $logs, which the cleanup removes.
-"$PYTHON" "$here/keys.py" "$here/keycloak/realm-oas2mcp.json" "$logs" oneaccess-key \
+"$python" "$here/keys.py" "$here/keycloak/realm-oas2mcp.json" "$logs" oneaccess-key \
   "$api_host" localhost
 
 echo "== importing the realm"
@@ -150,7 +150,7 @@ admin_token=$(curl -sf -X POST \
   "$KEYCLOAK_URL/realms/master/protocol/openid-connect/token" \
   -d grant_type=password -d client_id=admin-cli \
   -d "username=$KEYCLOAK_ADMIN" -d "password=$KEYCLOAK_ADMIN_PASSWORD" |
-  "$PYTHON" -c 'import json,sys; print(json.load(sys.stdin)["access_token"])')
+  "$python" -c 'import json,sys; print(json.load(sys.stdin)["access_token"])')
 
 # Idempotent: a rerun against a live Keycloak replaces the realm.
 curl -s -o /dev/null -X DELETE "$KEYCLOAK_URL/admin/realms/$KEYCLOAK_REALM" \
@@ -169,7 +169,7 @@ echo "== starting the sandbox API"
 OIDC_ISSUER="$KEYCLOAK_URL/realms/$KEYCLOAK_REALM" \
 OIDC_AUDIENCE=sandbox-api \
 PUBLIC_URL="$API_URL" \
-  "$PYTHON" -m uvicorn main:app --app-dir "$here/api" --host "$api_bind" --port "$API_PORT" \
+  "$python" -m uvicorn main:app --app-dir "$here/api" --host "$api_bind" --port "$API_PORT" \
   --ssl-certfile "$logs/api-cert.pem" --ssl-keyfile "$logs/api-key.pem" \
   >"$logs/api.log" 2>&1 &
 pids+=("$!")
@@ -230,4 +230,4 @@ KEYCLOAK_URL="$KEYCLOAK_URL" \
 KEYCLOAK_REALM="$KEYCLOAK_REALM" \
 MCP_URL="http://127.0.0.1:$MCP_PORT/mcp" \
 SIGNING_KEY="$logs/signing-key.pem" \
-  "$PYTHON" "$here/run.py"
+  "$python" "$here/run.py"

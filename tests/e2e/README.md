@@ -41,31 +41,13 @@ Start Keycloak:
 docker run --rm -d --name kc-e2e -p 8080:8080 \
   -e KC_BOOTSTRAP_ADMIN_USERNAME=admin \
   -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin \
-  quay.io/keycloak/keycloak:26.7 start-dev
+  quay.io/keycloak/keycloak:26.8 start-dev
 ```
 
-Create a virtual environment:
+Run the suite, which installs its Python dependencies and builds oas2mcp first:
 
 ```bash
-python3 -m venv .venv
-```
-
-Install the suite's dependencies into it:
-
-```bash
-.venv/bin/pip install -r tests/e2e/requirements.txt
-```
-
-Build oas2mcp:
-
-```bash
-cargo build
-```
-
-Hand everything else to the harness:
-
-```bash
-PYTHON=.venv/bin/python tests/e2e/harness.sh
+task e2e
 ```
 
 When done, remove Keycloak:
@@ -81,8 +63,7 @@ and the realm is replaced.
 ## Against the container image
 
 `OAS2MCP_IMAGE` makes the harness run that image instead of the local binary,
-with the same scenario. With Keycloak and the virtual environment set up as
-above, build the image:
+with the same scenario. With Keycloak started as above, build the image:
 
 ```bash
 docker build -t oas2mcp:e2e .
@@ -91,7 +72,7 @@ docker build -t oas2mcp:e2e .
 Run the suite against it:
 
 ```bash
-PYTHON=.venv/bin/python OAS2MCP_IMAGE=oas2mcp:e2e tests/e2e/harness.sh
+task e2e:image
 ```
 
 On top of the suite, this checks what only exists in the image:
