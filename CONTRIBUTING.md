@@ -57,13 +57,13 @@ task test
 The unit and in-process tests, which need nothing but the toolchain:
 
 ```bash
-cargo test
+task test
 ```
 
 A subset, by name filter:
 
 ```bash
-cargo test protected_resource
+task test -- protected_resource
 ```
 
 The [end-to-end suite](tests/e2e/README.md) drives the real binary against a
