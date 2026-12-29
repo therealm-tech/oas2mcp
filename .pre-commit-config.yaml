@@ -147,7 +147,7 @@ repos:
         pass_filenames: false
 
   - repo: https://github.com/hadolint/hadolint
-    rev: 2eece55955ced00200be9729e9728cb7dacca505  # frozen: v2.15.1
+    rev: d388fb4a81d240029b25d3c36eb8bccba22ddf5f  # frozen: v2.18.0
     hooks:
       # `language: system` — needs the `hadolint` binary on PATH (installed in CI).
       - id: hadolint
