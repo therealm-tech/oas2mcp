@@ -2,6 +2,10 @@
 **/*.rs.bk
 *.pdb
 
+# Agent skills, deployed from `pollen.yaml`.
+.claude/skills/
+.agents/skills/
+
 # The docs site's coverage report; Rust's lands under /target.
 /docs/coverage/
 

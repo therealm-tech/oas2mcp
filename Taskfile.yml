@@ -13,11 +13,21 @@ tasks:
     silent: true
 
   setup:
-    desc: Install the documentation site dependencies and the git hooks
-    deps:
-      - docs:deps
+    desc: Deploy the agent skills, install the documentation site dependencies and the git hooks
     cmds:
+      - task: skills
+      - task: docs:deps
       - pre-commit install
+
+  skills:
+    desc: Deploy the agent skills pollen.yaml declares
+    sources:
+      - pollen.yaml
+    generates:
+      - .claude/skills/.pollen.json
+      - .agents/skills/.pollen.json
+    cmds:
+      - pollen update
 
   lint:
     desc: Run every pre-commit hook on the whole repository

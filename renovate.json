@@ -28,6 +28,15 @@
   },
   "customManagers": [
     {
+      "description": "Skill sources in pollen.yaml, e.g. `repo: https://github.com/<owner>/<repo>` followed by `revision: <sha> # main`",
+      "customType": "regex",
+      "managerFilePatterns": ["/(^|/)pollen\\.ya?ml$/"],
+      "matchStrings": [
+        "repo: (?<depName>https://\\S+)\\s+revision: (?<currentDigest>[0-9a-f]{40})\\s+#\\s+(?<currentValue>\\S+)"
+      ],
+      "datasourceTemplate": "git-refs"
+    },
+    {
       "description": "Versions in a Dockerfile `ARG` carrying a renovate comment, e.g. `# renovate: datasource=crate depName=cargo-chef` followed by `ARG CARGO_CHEF_VERSION=0.1.78`",
       "customType": "regex",
       "managerFilePatterns": ["/(^|/)Dockerfile$/"],
