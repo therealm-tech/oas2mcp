@@ -110,11 +110,16 @@ jobs:
           tags: oas2mcp:e2e
           labels: ${{ steps.meta.outputs.labels }}
           # Per-arch Docker layer cache: the expensive thing to recompute.
-          cache-from: type=gha,scope=${{ matrix.arch }}
+          # A run that pushes builds cold: any job that ran on `main` could have
+          # written that cache, and the release would ship what it planted.
+          cache-from: >-
+            ${{ !inputs.push
+            && format('type=gha,scope={0}', matrix.arch)
+            || '' }}
           # Saved from `main` only: every other ref restores it, and a pull
           # request saving its own would evict the one they all read.
           cache-to: >-
-            ${{ github.ref == 'refs/heads/main'
+            ${{ github.ref == 'refs/heads/main' && !inputs.push
             && format('type=gha,scope={0},mode=max', matrix.arch)
             || '' }}
           outputs: type=docker,dest=/tmp/image.tar
@@ -167,8 +172,8 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
-      # Push only when releasing. The layer cache from the build above makes
-      # this a cache hit, so the pushed digest is the image just scanned.
+      # Push only when releasing. The job's builder still holds the layers built
+      # above, so the pushed digest is the image just scanned.
       - name: push the image
         id: build
         if: ${{ inputs.push }}
@@ -177,7 +182,6 @@ jobs:
           context: .
           platforms: linux/${{ matrix.arch }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha,scope=${{ matrix.arch }}
           outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
 
       - name: export digest
