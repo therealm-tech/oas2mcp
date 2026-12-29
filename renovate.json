@@ -18,8 +18,7 @@
     "**/.mise/locks/**",
     "**/.config/mise/locks/**"
   ],
-  "labels": ["dependencies"],
-  "addLabels": ["renovate"],
+  "addLabels": ["renovate", "dependencies"],
   "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": {
     "labels": ["security"]
