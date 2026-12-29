@@ -79,6 +79,8 @@ oas2mcp http \
 ```
 
 Client authentication uses HTTP Basic against the token endpoint (RFC 6749).
+To keep the secret out of the environment, mount it as a file and give its path
+to `--openapi-oauth-client-secret-file` instead.
 The OAuth bearer takes precedence over any static `Authorization` set via
 `--openapi-header`. This auth covers the **document fetch only**; upstream API
 calls are configured separately (see [Authenticating to the upstream API](/guides/upstream-auth/#oauth2-client-credentials)).
