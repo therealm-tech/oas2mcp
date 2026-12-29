@@ -151,7 +151,7 @@ whose failure needs explaining:
 | `no-co-authors` | the commit message has a `Co-Authored-By:` trailer or a `Generated with` line: rewrite it. It runs at `commit-msg` only, so neither `task lint` nor CI runs it; in a clone whose hooks predate it, run `pre-commit install` once |
 | `chart-render` | [`tests/chart/render.sh`](tests/chart/render.sh) renders the chart with `helm template` and a selector label is not what it expects: fix the template, or the script when the label is meant to change |
 | `helm-docs` | it regenerated the chart README from `values.yaml`: stage the result |
-| `trivy-config` | fix the `Dockerfile` or chart finding, whatever its severity; [`.trivyignore`](.trivyignore) holds the accepted ones, each with its reason |
+| `trivy-dockerfile`, `trivy-chart` | fix the `Dockerfile` or chart finding, whatever its severity; [`.trivyignore`](.trivyignore) holds the accepted ones, each with its reason |
 | `biome` | `npm --prefix docs exec biome check --write .` applies the safe fixes. Like `astro-check`, it needs the site's dependencies, which `task lint` installs |
 | `astro-check` | fix the type or content frontmatter error it reports |
 | `zizmor` | a workflow breaks GitHub's schema or a security rule (a `${{ }}` in a `run:` script, a broad permission, an unpinned action): fix the workflow, following the audit link it prints |

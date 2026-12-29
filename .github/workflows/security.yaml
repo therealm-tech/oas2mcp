@@ -38,7 +38,7 @@ jobs:
       # chart at all — while still reporting success.
       TRIVY_HELM_VALUES: charts/oas2mcp/values-lint.yaml
       # Declares ghcr.io a trusted registry for KSV-0125.
-      TRIVY_CONFIG_DATA: .trivy
+      TRIVY_CONFIG_DATA: .trivy/data
     steps:
       - name: check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -72,8 +72,8 @@ jobs:
           sarif_file: trivy-fs.sarif
           category: trivy-fs
 
-      # Misconfigurations are gated at commit time by the `trivy-config`
-      # pre-commit hook; this gate covers what changes without a commit.
+      # Misconfigurations are gated at commit time by the `trivy-*`
+      # pre-commit hooks; this gate covers what changes without a commit.
       - name: fail on high and critical findings
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
         with:
