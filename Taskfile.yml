@@ -31,6 +31,11 @@ tasks:
     cmds:
       - cargo test --all --locked {{.CLI_ARGS}}
 
+  chart:test:
+    desc: Render the chart and check its selector labels
+    cmds:
+      - tests/chart/render.sh
+
   coverage:
     desc: Run the unit, in-process and docs site tests and measure their coverage
     deps:

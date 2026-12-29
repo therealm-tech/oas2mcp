@@ -71,6 +71,13 @@ The [end-to-end suite](tests/e2e/README.md) drives the real binary against a
 Keycloak container and a sandbox API; it needs Docker and Python 3. Its README
 has the full sequence, and how to run it against a container image instead.
 
+The chart's render checks, which fail when a selector label is not what
+[`tests/chart/render.sh`](tests/chart/render.sh) expects:
+
+```bash
+task chart:test
+```
+
 Measure the coverage of the unit, in-process and
 [docs site](#writing-the-documentation) tests, with no threshold to meet:
 
@@ -150,7 +157,6 @@ whose failure needs explaining:
 | Hook | When it fails |
 | --- | --- |
 | `no-co-authors` | the commit message has a `Co-Authored-By:` trailer or a `Generated with` line: rewrite it. It runs at `commit-msg` only, so neither `task lint` nor CI runs it; in a clone whose hooks predate it, run `pre-commit install` once |
-| `chart-render` | [`tests/chart/render.sh`](tests/chart/render.sh) renders the chart with `helm template` and a selector label is not what it expects: fix the template, or the script when the label is meant to change |
 | `helm-docs` | it regenerated the chart README from `values.yaml`: stage the result |
 | `trivy-dockerfile`, `trivy-chart` | fix the `Dockerfile` or chart finding, whatever its severity; [`.trivyignore`](.trivyignore) holds the accepted ones, each with its reason |
 | `biome` | `npm --prefix docs exec biome check --write .` applies the safe fixes. Like `astro-check`, it needs the site's dependencies, which `task lint` installs |
@@ -166,7 +172,7 @@ request and say why.
 
 | Workflow | Purpose | Reproduce locally |
 | --- | --- | --- |
-| [`quality`](.github/workflows/quality.yaml) | pre-commit, unit tests, docs site tests, end-to-end suite | `task lint`, `task test`, `task docs:test`, `task e2e` |
+| [`quality`](.github/workflows/quality.yaml) | pre-commit, unit tests, chart render checks, docs site tests, end-to-end suite | `task lint`, `task test`, `task chart:test`, `task docs:test`, `task e2e` |
 | [`coverage`](.github/workflows/coverage.yaml) | test coverage report, not required | `task coverage` |
 | [`build`](.github/workflows/build.yaml) | multi-arch image build, Trivy image scan, end-to-end suite against the amd64 image | `docker build -t oas2mcp:e2e .`, `task e2e:image`, then the image scan below |
 | [`security`](.github/workflows/security.yaml) | Trivy scan of the code, and daily of the latest release image | the scans below |
