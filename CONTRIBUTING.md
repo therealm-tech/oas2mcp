@@ -11,7 +11,7 @@ configuring `oas2mcp` itself, see the
 ## Development setup
 
 [mise](https://mise.jdx.dev) installs every tool this repository uses — the
-Rust toolchain, Node.js, Python, Task, pre-commit and the binaries its hooks
+Rust toolchain, Node.js, Python, uv, Task, pre-commit and the binaries its hooks
 call — at the versions pinned in [`mise.toml`](mise.toml). Install it and
 activate it in your shell
 ([instructions](https://mise.jdx.dev/getting-started.html)):
@@ -42,12 +42,13 @@ mise install
 task setup
 ```
 
-`task setup` installs the documentation site's dependencies and the git hooks,
-and deploys the agent skills [`pollen.yaml`](pollen.yaml) declares into
-`.claude/skills/` and `.agents/skills/`: declare a skill there to add it. A
-shell with mise activated reruns it on entering the repository. `task --list`
-shows the other tasks. Docker is the one prerequisite mise does not cover,
-needed only by the end-to-end suite.
+`task setup` installs the dependencies of the documentation site and of the
+end-to-end suite, and the git hooks, and deploys the agent skills
+[`pollen.yaml`](pollen.yaml) declares into `.claude/skills/` and
+`.agents/skills/`: declare a skill there to add it. A shell with mise activated
+reruns it on entering the repository. `task --list` shows the other tasks.
+Docker is the one prerequisite mise does not cover, needed only by the
+end-to-end suite.
 
 A working setup builds and passes the unit tests:
 
@@ -70,7 +71,7 @@ task test -- protected_resource
 ```
 
 The [end-to-end suite](tests/e2e/README.md) drives the real binary against a
-Keycloak container and a sandbox API; it needs Docker and Python 3. Its README
+Keycloak container and a sandbox API; it needs Docker. Its README
 has the full sequence, and how to run it against a container image instead.
 
 The chart's render checks, which fail when a selector label is not what
@@ -162,6 +163,7 @@ whose failure needs explaining:
 | `helm-docs` | it regenerated the chart README from `values.yaml`: stage the result |
 | `trivy-dockerfile`, `trivy-chart` | fix the `Dockerfile` or chart finding, whatever its severity; [`.trivyignore`](.trivyignore) holds the accepted ones, each with its reason |
 | `biome` | `npm --prefix docs exec biome check --write .` applies the safe fixes. Like `astro-check`, it needs the site's dependencies, which `task lint` installs |
+| `pyright` | fix the type error it reports in the end-to-end suite. It needs the suite's virtual environment, which `task lint` creates |
 | `astro-check` | fix the type or content frontmatter error it reports |
 | `zizmor` | a workflow breaks GitHub's schema or a security rule (a `${{ }}` in a `run:` script, a broad permission, an unpinned action): fix the workflow, following the audit link it prints |
 

@@ -4,6 +4,7 @@ min_version = "2026.11.10"
 "aqua:taiki-e/cargo-llvm-cov" = "0.9.3"
 # `scripts/release.sh` writes the version with `cargo set-version`.
 "cargo:cargo-edit" = "0.13.14"
+"pypi:pyright" = { version = "1.1.414", extras = "nodejs" }
 # Lets mise install cargo-edit as a prebuilt binary instead of compiling it.
 cargo-binstall = "1.29.0"
 "github:groupbees/pollen" = "0.9.0"
@@ -13,6 +14,7 @@ helm-docs = "1.15.1"
 node = "26.14.0"
 pre-commit = "4.7.0"
 python = "3.15.2"
+ruff = "0.17.8"
 rust = { version = "1.101.0", components = [
   "rustfmt",
   "clippy",
@@ -22,7 +24,11 @@ shellcheck = "0.12.0"
 task = "3.55.0"
 # The version trivy-action runs in `security` and `build` (`TRIVY_VERSION`): one Trivy, one ruleset.
 trivy = "0.77.0"
+uv = "0.14.0"
 zizmor = "1.33.1"
+
+[env]
+UV_PYTHON = { value = "{% if tools.python %}{{ tools.python.path }}{% endif %}", tools = true }
 
 [settings]
 lockfile = true

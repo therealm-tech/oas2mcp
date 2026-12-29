@@ -14,6 +14,7 @@ refused here rather than quietly accepted.
 """
 
 import os
+from typing import Annotated
 
 import jwt
 from fastapi import Depends, FastAPI, HTTPException, Request
@@ -68,6 +69,9 @@ def caller(request: Request) -> dict:
         raise HTTPException(status_code=401, detail=f"invalid token: {err}") from err
 
 
+Claims = Annotated[dict, Depends(caller)]
+
+
 def owner(claims: dict) -> str:
     """Who this call is attributed to.
 
@@ -79,13 +83,13 @@ def owner(claims: dict) -> str:
 
 
 @app.get("/openapi.json", include_in_schema=False)
-def openapi_document(_: dict = Depends(caller)) -> dict:
+def openapi_document(_: Claims) -> dict:
     """The OpenAPI document, behind the same token check as everything else."""
     return app.openapi()
 
 
 @app.get("/whoami", operation_id="whoami", tags=["identity"])
-def whoami(claims: dict = Depends(caller)) -> dict:
+def whoami(claims: Claims) -> dict:
     """Report the identity this call arrived as.
 
     For a delegated token `sub` and `azp` differ: the client is oas2mcp, the
@@ -101,7 +105,7 @@ def whoami(claims: dict = Depends(caller)) -> dict:
 
 
 @app.get("/pets", operation_id="getPets", tags=["pets"])
-def get_pets(claims: dict = Depends(caller)) -> dict:
+def get_pets(claims: Claims) -> dict:
     """List the caller's pets, attributed to whoever the token names."""
     who = owner(claims)
     return {
@@ -114,7 +118,7 @@ def get_pets(claims: dict = Depends(caller)) -> dict:
 
 
 @app.post("/pets", operation_id="createPet", tags=["pets"])
-def create_pet(pet: dict, claims: dict = Depends(caller)) -> dict:
+def create_pet(pet: dict, claims: Claims) -> dict:
     """Create a pet. A write tool, so the role mapper has something to refuse."""
     return {"id": 3, "owner": owner(claims), **pet}
 

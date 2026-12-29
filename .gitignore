@@ -9,8 +9,10 @@
 # The docs site's coverage report; Rust's lands under /target.
 /docs/coverage/
 
-# Python bytecode from the end-to-end harness.
+# The end-to-end harness: bytecode, virtual environment and ruff's cache.
 __pycache__/
+.venv/
+.ruff_cache/
 
 # Task's checksums, and mise's machine-local config and environment.
 .task/

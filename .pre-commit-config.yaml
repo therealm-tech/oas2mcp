@@ -14,7 +14,7 @@ repos:
         # Helm templates are Go-templated, not plain YAML.
         exclude: ^charts/[^/]+/templates/
       - id: check-added-large-files
-        exclude: ^(Cargo\.lock|docs/package-lock\.json)$
+        exclude: ^(Cargo\.lock|docs/package-lock\.json|(tests/e2e|\.mise/locks/.+)/uv\.lock)$
       - id: check-merge-conflict
       - id: detect-private-key
 
@@ -131,6 +131,32 @@ repos:
           --helm-values charts/oas2mcp/values-lint.yaml charts/oas2mcp
         language: system
         files: ^((charts/oas2mcp|\.trivy/data)/|\.trivyignore$)
+        pass_filenames: false
+
+      - id: ruff-check
+        name: ruff check
+        entry: ruff check --fix --force-exclude
+        language: system
+        types_or:
+          - python
+          - pyi
+        require_serial: true
+
+      - id: ruff-format
+        name: ruff format
+        entry: ruff format --force-exclude
+        language: system
+        types_or:
+          - python
+          - pyi
+        require_serial: true
+
+      # The whole project: with file arguments pyright ignores `--project`.
+      - id: pyright
+        name: pyright
+        entry: pyright --project tests/e2e
+        language: system
+        files: ^tests/e2e/(.*\.py|pyproject\.toml|uv\.lock)$
         pass_filenames: false
 
       # Biome from the docs site's own lockfile rather than biomejs/pre-commit,
