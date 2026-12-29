@@ -24,5 +24,8 @@
 		"@astrojs/check": "0.9.12",
 		"@biomejs/biome": "2.6.10",
 		"typescript": "6.0.3"
+	},
+	"overrides": {
+		"css-select": "7.0.0"
 	}
 }
