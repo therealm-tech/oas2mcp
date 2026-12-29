@@ -46,7 +46,8 @@ Out of scope:
 
 ## What happens next
 
-Reports are handled on a best-effort basis.
+A report gets a first response within 14 days. The rest is handled on a
+best-effort basis.
 
 1. The report is acknowledged.
 2. It is assessed.
