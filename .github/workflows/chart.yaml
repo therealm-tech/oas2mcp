@@ -16,6 +16,10 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# A publishing run starts cold: a job that ran on `main` could have planted
+# something in a cache.
+cache-mode: none
+
 permissions:
   contents: read
 
