@@ -177,7 +177,8 @@ pub struct Cli {
     /// a bearer token obtained here, refreshed automatically before it expires —
     /// use it instead of a static `--openapi-header` token that would go stale
     /// on a long-running server. Requires `--openapi-oauth-client-id` plus one
-    /// of `--openapi-oauth-client-secret` / `--openapi-oauth-private-key`.
+    /// of `--openapi-oauth-client-secret`, `--openapi-oauth-client-secret-file`
+    /// and `--openapi-oauth-private-key`.
     #[arg(
         global = true,
         long = "openapi-oauth-token-url",
@@ -206,6 +207,18 @@ pub struct Cli {
         conflicts_with = "openapi_oauth_private_key"
     )]
     pub openapi_oauth_client_secret: Option<Secret>,
+
+    /// Path to a file holding the document-fetch client secret, read once at startup; a trailing newline
+    /// is ignored. Keeps the secret out of the environment as well as of the
+    /// process list. Mutually exclusive with `--openapi-oauth-client-secret` and
+    /// `--openapi-oauth-private-key`.
+    #[arg(
+        global = true,
+        long = "openapi-oauth-client-secret-file",
+        env = "OPENAPI_OAUTH_CLIENT_SECRET_FILE",
+        conflicts_with_all = ["openapi_oauth_client_secret", "openapi_oauth_private_key"]
+    )]
+    pub openapi_oauth_client_secret_file: Option<PathBuf>,
 
     /// Path to a PEM file holding the client's private key, to authenticate the
     /// document-fetch grant with a signed JWT assertion instead of a shared
@@ -347,6 +360,18 @@ pub struct Cli {
         conflicts_with = "upstream_oauth_private_key"
     )]
     pub upstream_oauth_client_secret: Option<Secret>,
+
+    /// Path to a file holding the upstream-API client secret, read once at startup; a trailing newline
+    /// is ignored. Keeps the secret out of the environment as well as of the
+    /// process list. Mutually exclusive with `--upstream-oauth-client-secret` and
+    /// `--upstream-oauth-private-key`.
+    #[arg(
+        global = true,
+        long = "upstream-oauth-client-secret-file",
+        env = "UPSTREAM_OAUTH_CLIENT_SECRET_FILE",
+        conflicts_with_all = ["upstream_oauth_client_secret", "upstream_oauth_private_key"]
+    )]
+    pub upstream_oauth_client_secret_file: Option<PathBuf>,
 
     /// Path to a PEM file holding the client's private key, to authenticate the
     /// upstream-API grant with a signed JWT assertion instead of a shared secret
@@ -1333,6 +1358,25 @@ mod tests {
             "kid-1",
         ]))
         .expect("clap accepts this combination; the config layer warns");
+    }
+
+    #[test]
+    fn a_client_secret_file_excludes_the_other_credentials() {
+        for prefix in ["openapi", "upstream"] {
+            let file = format!("--{prefix}-oauth-client-secret-file");
+            for other in ["client-secret", "private-key"] {
+                let other = format!("--{prefix}-oauth-{other}");
+
+                let error = Cli::try_parse_from(["oas2mcp", &file, "a", &other, "b"])
+                    .expect_err("two credentials for one client");
+
+                assert_eq!(
+                    error.kind(),
+                    clap::error::ErrorKind::ArgumentConflict,
+                    "{other}"
+                );
+            }
+        }
     }
 
     #[test]

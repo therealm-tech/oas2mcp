@@ -44,7 +44,7 @@ pub fn load(
             path.display()
         )
     })?;
-    warn_on_loose_permissions(path);
+    warn_on_loose_permissions(path, "private key");
 
     let algorithm = algorithm_for(alg);
     // The parser is chosen by key family: handing an EC key to the RSA parser
@@ -141,11 +141,11 @@ fn world_readable(mode: u32) -> bool {
     mode & 0o007 != 0
 }
 
-/// Warn when the key file is readable by the whole world. Only a warning: it
-/// still works, but this key is a credential and the operator should know it is
+/// Warn when the file holding the client's `credential` is readable by the whole
+/// world. Only a warning: it still works, but this is a credential and the operator should know it is
 /// lying around in the open.
 #[cfg(unix)]
-fn warn_on_loose_permissions(path: &Path) {
+pub(super) fn warn_on_loose_permissions(path: &Path, credential: &str) {
     use std::os::unix::fs::PermissionsExt as _;
 
     let Ok(metadata) = fs::metadata(path) else {
@@ -156,14 +156,14 @@ fn warn_on_loose_permissions(path: &Path) {
         tracing::warn!(
             path = %path.display(),
             mode = format!("{mode:04o}"),
-            "the OAuth client private key is world-readable; tighten it to 0400 (or 0440 for a \
+            "the OAuth client {credential} is world-readable; tighten it to 0400 (or 0440 for a \
              Kubernetes Secret volume read via fsGroup)"
         );
     }
 }
 
 #[cfg(not(unix))]
-fn warn_on_loose_permissions(_path: &Path) {}
+pub(super) fn warn_on_loose_permissions(_path: &Path, _credential: &str) {}
 
 #[cfg(test)]
 mod tests {

@@ -21,6 +21,7 @@ document.
 | `--openapi-oauth-token-url` | `OPENAPI_OAUTH_TOKEN_URL` | — | OAuth2 `client_credentials` token endpoint. Set → the document fetch uses an auto-refreshed bearer token. Requires `--openapi-oauth-client-id` plus one of the two credentials below. |
 | `--openapi-oauth-client-id` | `OPENAPI_OAUTH_CLIENT_ID` | — | OAuth2 client ID for the document-fetch token.                     |
 | `--openapi-oauth-client-secret` | `OPENAPI_OAUTH_CLIENT_SECRET` | — | OAuth2 client secret, sent over HTTP Basic. Prefer the env var so it stays out of the process list. Mutually exclusive with `--openapi-oauth-private-key`. |
+| `--openapi-oauth-client-secret-file` | `OPENAPI_OAUTH_CLIENT_SECRET_FILE` | — | Path to a file holding the client secret, read once at startup, for a mounted secret. Mutually exclusive with `--openapi-oauth-client-secret` and `--openapi-oauth-private-key`. |
 | `--openapi-oauth-private-key` | `OPENAPI_OAUTH_PRIVATE_KEY_FILE` | — | Path to a PKCS#8 PEM private key. Set → the client authenticates with a signed JWT assertion (`private_key_jwt`, RFC 7523 §2.2) instead of a secret. Mutually exclusive with `--openapi-oauth-client-secret`. |
 | `--openapi-oauth-key-id` | `OPENAPI_OAUTH_KEY_ID` | —              | `kid` header on the client assertion, when the provider has several keys registered for the client. Needs `--openapi-oauth-private-key`. |
 | `--openapi-oauth-signing-alg` | `OPENAPI_OAUTH_SIGNING_ALG` | `rs256` | Assertion signature algorithm: `rs256`/`rs384`/`rs512`, `ps256`/`ps384`/`ps512`, `es256`/`es384`, `eddsa`. Must match the key type. |
@@ -35,6 +36,7 @@ document.
 | `--upstream-oauth-token-url` | `UPSTREAM_OAUTH_TOKEN_URL` | — | OAuth2 `client_credentials` token endpoint for **upstream API calls**. Set → every proxied call carries an auto-refreshed bearer. Requires `--upstream-oauth-client-id` plus one credential below. |
 | `--upstream-oauth-client-id` | `UPSTREAM_OAUTH_CLIENT_ID` | —  | OAuth2 client ID for the upstream token.                           |
 | `--upstream-oauth-client-secret` | `UPSTREAM_OAUTH_CLIENT_SECRET` | — | OAuth2 client secret, sent over HTTP Basic. Mutually exclusive with `--upstream-oauth-private-key`. |
+| `--upstream-oauth-client-secret-file` | `UPSTREAM_OAUTH_CLIENT_SECRET_FILE` | — | Path to a file holding the client secret, read once at startup, for a mounted secret. Mutually exclusive with `--upstream-oauth-client-secret` and `--upstream-oauth-private-key`. |
 | `--upstream-oauth-private-key` | `UPSTREAM_OAUTH_PRIVATE_KEY_FILE` | — | PKCS#8 PEM key: authenticate with a signed JWT assertion (RFC 7523 §2.2) instead of a secret. |
 | `--upstream-oauth-key-id` | `UPSTREAM_OAUTH_KEY_ID` | —          | `kid` header on the upstream client assertion. Needs the private key. |
 | `--upstream-oauth-signing-alg` | `UPSTREAM_OAUTH_SIGNING_ALG` | `rs256` | Assertion signature algorithm. Must match the key type. |

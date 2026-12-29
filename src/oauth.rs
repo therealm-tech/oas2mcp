@@ -114,6 +114,7 @@ struct GrantFlags<'a> {
     token_url: Url,
     client_id: Option<&'a String>,
     client_secret: Option<&'a Secret>,
+    client_secret_file: Option<&'a PathBuf>,
     private_key: Option<&'a PathBuf>,
     key_id: Option<&'a String>,
     signing_alg: SigningAlg,
@@ -125,6 +126,19 @@ struct GrantFlags<'a> {
     /// The §2.1 grant, when this endpoint supports one. The document fetch never
     /// does — there is no caller to act on behalf of when loading a document.
     jwt_bearer: Option<JwtBearerFlags<'a>>,
+}
+
+impl GrantFlags<'_> {
+    /// The client secret, from its flag or from its file.
+    fn resolve_client_secret(&self) -> anyhow::Result<Option<Secret>> {
+        let Some(path) = self.client_secret_file else {
+            return Ok(self.client_secret.cloned());
+        };
+        let secret = Secret::from_file(path)
+            .with_context(|| format!("loading {}-client-secret-file", self.prefix))?;
+        key::warn_on_loose_permissions(path, "secret");
+        Ok(Some(secret))
+    }
 }
 
 /// The flags selecting the RFC 7523 §2.1 grant's shape.
@@ -142,6 +156,7 @@ fn document_flags(cli: &Cli) -> Option<GrantFlags<'_>> {
         token_url: cli.openapi_oauth_token_url.clone()?,
         client_id: cli.openapi_oauth_client_id.as_ref(),
         client_secret: cli.openapi_oauth_client_secret.as_ref(),
+        client_secret_file: cli.openapi_oauth_client_secret_file.as_ref(),
         private_key: cli.openapi_oauth_private_key.as_ref(),
         key_id: cli.openapi_oauth_key_id.as_ref(),
         signing_alg: cli.openapi_oauth_signing_alg,
@@ -161,6 +176,7 @@ fn upstream_flags(cli: &Cli) -> Option<GrantFlags<'_>> {
         token_url: cli.upstream_oauth_token_url.clone()?,
         client_id: cli.upstream_oauth_client_id.as_ref(),
         client_secret: cli.upstream_oauth_client_secret.as_ref(),
+        client_secret_file: cli.upstream_oauth_client_secret_file.as_ref(),
         private_key: cli.upstream_oauth_private_key.as_ref(),
         key_id: cli.upstream_oauth_key_id.as_ref(),
         signing_alg: cli.upstream_oauth_signing_alg,
@@ -218,7 +234,7 @@ impl TokenConfig {
             .assertion_lifetime
             .unwrap_or(DEFAULT_ASSERTION_LIFETIME);
 
-        let client_auth = match (flags.private_key, flags.client_secret) {
+        let client_auth = match (flags.private_key, flags.resolve_client_secret()?) {
             // clap's arg group rejects this pair; refuse it here too rather than
             // silently picking one credential over the other.
             (Some(_), Some(_)) => bail!(
@@ -258,11 +274,12 @@ impl TokenConfig {
                          {prefix}-client-secret"
                     );
                 }
-                ClientAuth::Secret(secret.clone())
+                ClientAuth::Secret(secret)
             }
             (None, None) => bail!(
                 "{prefix}-token-url needs a client credential; pass \
-                 {prefix}-client-secret or {prefix}-private-key"
+                 {prefix}-client-secret, {prefix}-client-secret-file or \
+                 {prefix}-private-key"
             ),
         };
 
@@ -375,6 +392,26 @@ mod tests {
         assert_eq!(config.scopes, vec!["read:openapi".to_string()]);
         assert_eq!(config.audience.as_deref(), Some("api://target"));
         assert!(matches!(config.client_auth, ClientAuth::Secret(_)));
+    }
+
+    #[test]
+    fn a_client_secret_is_read_from_its_file() {
+        let path =
+            std::env::temp_dir().join(format!("oas2mcp-client-secret-{}", std::process::id()));
+        std::fs::write(&path, "hunter2\n").expect("write temp file");
+        let cli = cli_from(&[
+            "--upstream-oauth-token-url",
+            "https://idp.example.com/token",
+            "--upstream-oauth-client-id",
+            "id",
+            "--upstream-oauth-client-secret-file",
+            &path.to_string_lossy(),
+        ]);
+
+        let config = TokenConfig::for_upstream(&cli);
+
+        let config = config.expect("well-formed").expect("a token URL was given");
+        assert!(matches!(config.client_auth, ClientAuth::Secret(s) if s.expose() == "hunter2"));
     }
 
     #[test]

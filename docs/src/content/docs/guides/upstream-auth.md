@@ -45,7 +45,8 @@ oas2mcp \
 
 This is configured independently of `--openapi-oauth-*`: the document and the
 API may live behind different providers, with different credentials. Both
-support the same two client-authentication modes, so
+support the same client-authentication modes, so
+`--upstream-oauth-client-secret-file` reads the secret from a mounted file, and
 `--upstream-oauth-private-key` gives you [`private_key_jwt`](/guides/document/#authenticating-with-a-signed-assertion-instead-of-a-secret) here too.
 
 ## One source per header
