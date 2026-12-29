@@ -17,34 +17,40 @@ trap 'rm -f "$tmpfile"' EXIT
 
 usage() {
     cat <<'EOF'
-Usage: scripts/release.sh [options] [<version>]
+Usage:
+  scripts/release.sh app   (<version> | --major | --minor | --patch) [--dry-run]
+  scripts/release.sh chart (<version> | --major | --minor | --patch)
+                           [--app-version <version>] [--dry-run]
 
-Cut an oas2mcp release: bump the version files, commit, tag, then ask before
-pushing. Give an app version, a chart version, or both.
+Cut one oas2mcp release: bump the version files, commit, tag, then ask before
+pushing.
 
-Arguments:
-  <version>              App version, with or without a leading `v`. Bumps
-                         Cargo.toml and Cargo.lock, tags `vX.Y.Z`.
+Artefacts:
+  app                      Bumps Cargo.toml and Cargo.lock, tags `vX.Y.Z`.
+  chart                    Bumps `version` and `appVersion` in Chart.yaml,
+                           regenerates the chart README, pins the `helm install`
+                           commands of the docs (stable versions only) and tags
+                           `chart-X.Y.Z`.
+
+Version, exactly one of:
+  <version>                SemVer, prerelease allowed.
+  --major|--minor|--patch  Increment the artefact's committed version. Refused
+                           on a prerelease: give the version instead.
 
 Options:
-  --chart <version>      Release the Helm chart at this version: bumps
-                         `version` in Chart.yaml, regenerates the chart README,
-                         pins the `helm install` commands of the docs (stable
-                         versions only) and tags `chart-X.Y.Z`.
-  --app-version <ver>    With --chart alone, point `appVersion` at this
-                         released `vX.Y.Z` instead of the latest stable one.
-  --dry-run              Print what would change, then stop.
-  -h, --help             Show this help.
+  --app-version <version>  `chart` only: point `appVersion` at this released
+                           `vX.Y.Z` instead of the latest stable one.
+  --dry-run                Print what would change, then stop.
+  -h, --help               Show this help.
 
 Without a terminal, or on any answer but `y`, nothing is pushed and the push
 command is printed instead.
 
 Examples:
-  scripts/release.sh 1.1.0                         # app only
-  scripts/release.sh --chart 1.2.0                 # chart, appVersion = latest vX.Y.Z
-  scripts/release.sh 1.1.0 --chart 1.2.0           # both, appVersion = 1.1.0
-  scripts/release.sh --chart 1.2.1 --app-version 1.0.2
-  scripts/release.sh 1.1.0-rc1 --dry-run
+  scripts/release.sh app --minor
+  scripts/release.sh app 2.0.0-rc1 --dry-run
+  scripts/release.sh chart --patch                 # appVersion = latest vX.Y.Z
+  scripts/release.sh chart 1.4.0 --app-version 1.1.1
 EOF
 }
 
@@ -57,8 +63,13 @@ die() {
     exit 1
 }
 
+die_usage() {
+    usage >&2
+    die "$@"
+}
+
 require_semver() {
-    printf '%s' "$1" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$' ||
+    grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$' <<<"$1" ||
         die "not a SemVer version: $1"
 }
 
@@ -75,6 +86,20 @@ require_tag_absent() {
 
 require_command() {
     command -v "$1" >/dev/null || die "$1 is not on PATH; run \`mise install\`"
+}
+
+# Prints `$1` with its `$2` component (major, minor or patch) incremented.
+bumped() {
+    local current="$1" part="$2" major minor patch
+
+    [[ "$current" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] ||
+        die "--$part needs a stable committed version, not $current; give the version instead"
+    IFS=. read -r major minor patch <<<"$current"
+    case "$part" in
+        major) printf '%s' "$((major + 1)).0.0" ;;
+        minor) printf '%s' "$major.$((minor + 1)).0" ;;
+        patch) printf '%s' "$major.$minor.$((patch + 1))" ;;
+    esac
 }
 
 # Not `sed -i`: the in-place flag takes an argument on BSD sed and none on GNU
@@ -127,74 +152,110 @@ latest_app_version() {
 
     while IFS= read -r tag; do
         # appVersion must name a stable image; rc tags are skipped.
-        if printf '%s' "$tag" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+        if grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$' <<<"$tag"; then
             printf '%s' "${tag#v}"
             return 0
         fi
     done <<<"$(git tag --list 'v*' --sort=-v:refname)"
 }
 
+release_app() {
+    local current="$1" version="$2"
+
+    [ "$current" != "$version" ] || return 0
+    info "bumping $MANIFEST from $current to $version"
+    cargo set-version --package oas2mcp "$version"
+    [ "$(manifest_version)" = "$version" ] || die "failed to write the version to $MANIFEST"
+}
+
+release_chart() {
+    local current="$1" version="$2" current_app="$3" app_target="$4"
+
+    if [ "$current" != "$version" ]; then
+        info "bumping $CHART from $current to $version"
+        set_chart_version "$version"
+        [ "$(chart_version)" = "$version" ] || die "failed to write the version to $CHART"
+    fi
+
+    if [ "$current_app" != "$app_target" ]; then
+        info "pointing appVersion at $app_target"
+        set_chart_app_version "$app_target"
+        [ "$(chart_app_version)" = "$app_target" ] || die "failed to write appVersion to $CHART"
+    fi
+
+    # An rc must not become what the docs tell people to install.
+    if [[ "$version" != *-* ]]; then
+        info "pinning the install commands to chart $version"
+        set_chart_install_version "$version"
+    fi
+
+    info "regenerating the chart README"
+    helm-docs --chart-search-root=charts
+}
+
 main() {
-    local version="" chart="" app_version="" dry_run=false
+    local artefact="" version="" bump="" app_version="" dry_run=false
+
+    case "${1:-}" in
+        app | chart)
+            artefact="$1"
+            shift
+            ;;
+        -h | --help)
+            usage
+            return 0
+            ;;
+        "") die_usage "name the artefact to release: app or chart" ;;
+        *) die_usage "unknown artefact: $1 (expected app or chart)" ;;
+    esac
 
     while [ $# -gt 0 ]; do
         case "$1" in
-            --chart | --app-version)
-                [ $# -ge 2 ] || die "$1 needs a version"
-                if [ "$1" = --chart ]; then chart="$2"; else app_version="$2"; fi
+            --major | --minor | --patch)
+                [ -z "$bump" ] || die_usage "give a single bump flag, not --$bump and $1"
+                bump="${1#--}"
+                ;;
+            --app-version)
+                [ $# -ge 2 ] || die_usage "--app-version needs a version"
+                app_version="$2"
                 shift
                 ;;
-            --chart=*) chart="${1#--chart=}" ;;
             --app-version=*) app_version="${1#--app-version=}" ;;
             --dry-run) dry_run=true ;;
             -h | --help)
                 usage
                 return 0
                 ;;
-            -*) die "unknown option: $1" ;;
+            -*) die_usage "unknown option: $1" ;;
             *)
-                [ -z "$version" ] || die "unexpected argument: $1"
+                [ -z "$version" ] || die_usage "unexpected argument: $1"
                 version="$1"
                 ;;
         esac
         shift
     done
 
-    if [ -z "$version" ] && [ -z "$chart" ]; then
-        usage >&2
-        die "nothing to release: give <version>, --chart <version>, or both"
+    if [ -n "$version" ] && [ -n "$bump" ]; then
+        die_usage "give either a version or --$bump, not both"
     fi
+    if [ -z "$version" ] && [ -z "$bump" ]; then
+        die_usage "give a version, --major, --minor or --patch"
+    fi
+    [ -z "$version" ] || require_semver "$version"
     if [ -n "$app_version" ]; then
-        [ -n "$chart" ] || die "--app-version only applies with --chart"
-        [ -z "$version" ] || die "--app-version conflicts with <version>, which appVersion follows"
-    fi
-
-    local tags=()
-    if [ -n "$version" ]; then
-        version="${version#v}"
-        require_semver "$version"
-        tags+=("v$version")
-    fi
-    if [ -n "$chart" ]; then
-        chart="${chart#chart-}"
-        chart="${chart#v}"
-        require_semver "$chart"
-        tags+=("chart-$chart")
-    fi
-    if [ -n "$app_version" ]; then
-        app_version="${app_version#v}"
+        [ "$artefact" = chart ] || die_usage "--app-version only applies to chart"
         require_semver "$app_version"
     fi
 
     cd "$(git rev-parse --show-toplevel)"
 
-    if [ -n "$version" ]; then
-        require_command cargo
-        require_command cargo-set-version
-    fi
-    if [ -n "$chart" ]; then
-        require_command helm-docs
-    fi
+    case "$artefact" in
+        app)
+            require_command cargo
+            require_command cargo-set-version
+            ;;
+        chart) require_command helm-docs ;;
+    esac
 
     # A dirty tree would smuggle unrelated changes into the release commit.
     [ -z "$(git status --porcelain)" ] || die "the working tree is not clean"
@@ -210,19 +271,35 @@ main() {
     [ "$(git rev-list --count "origin/$BRANCH..HEAD")" -eq 0 ] ||
         die "$BRANCH has commits origin/$BRANCH lacks; land them through a pull request first"
 
-    local tag
-    for tag in "${tags[@]}"; do
-        require_tag_absent "$tag"
-    done
+    local file current tag_prefix subject_prefix
+    case "$artefact" in
+        app)
+            file="$MANIFEST"
+            current="$(manifest_version)"
+            tag_prefix="v"
+            subject_prefix="release v"
+            ;;
+        chart)
+            file="$CHART"
+            current="$(chart_version)"
+            tag_prefix="chart-"
+            subject_prefix="release chart "
+            ;;
+    esac
+    [ -n "$current" ] || die "could not read the version from $file"
 
-    local app_target=""
-    if [ -n "$chart" ]; then
-        if [ -n "$version" ]; then
-            app_target="$version"
-        elif [ -n "$app_version" ]; then
-            git rev-parse -q --verify "refs/tags/v$app_version" >/dev/null ||
-                die "--app-version $app_version: no v$app_version tag; release the app first"
-            app_target="$app_version"
+    if [ -n "$bump" ]; then
+        version="$(bumped "$current" "$bump")"
+    fi
+    local tag="$tag_prefix$version" subject="$subject_prefix$version"
+    require_tag_absent "$tag"
+
+    local current_app="" app_target="$app_version"
+    if [ "$artefact" = chart ]; then
+        current_app="$(chart_app_version)"
+        if [ -n "$app_target" ]; then
+            git rev-parse -q --verify "refs/tags/v$app_target" >/dev/null ||
+                die "--app-version $app_target: no v$app_target tag; release the app first"
         else
             app_target="$(latest_app_version)"
             [ -n "$app_target" ] ||
@@ -230,68 +307,24 @@ main() {
         fi
     fi
 
-    local subject
-    if [ -n "$version" ] && [ -n "$chart" ]; then
-        subject="release v$version (chart $chart)"
-    elif [ -n "$version" ]; then
-        subject="release v$version"
-    else
-        subject="release chart $chart"
-    fi
-
-    local current_version="" current_chart="" current_app=""
-    if [ -n "$version" ]; then
-        current_version="$(manifest_version)"
-        [ -n "$current_version" ] || die "could not read the version from $MANIFEST"
-    fi
-    if [ -n "$chart" ]; then
-        current_chart="$(chart_version)"
-        current_app="$(chart_app_version)"
-        [ -n "$current_chart" ] || die "could not read the version from $CHART"
-    fi
-
     if [ "$dry_run" = true ]; then
-        [ -z "$version" ] || info "$MANIFEST: $current_version -> $version"
-        if [ -n "$chart" ]; then
-            info "$CHART: version $current_chart -> $chart, appVersion $current_app -> $app_target"
-            if [[ "$chart" != *-* ]]; then
-                info "helm install commands: --version $chart"
+        info "$artefact: $file version $current -> $version"
+        if [ "$artefact" = chart ]; then
+            info "$CHART: appVersion $current_app -> $app_target"
+            if [[ "$version" != *-* ]]; then
+                info "helm install commands: --version $version"
             fi
         fi
         info "commit: $subject"
-        info "tags: ${tags[*]}"
+        info "tag: $tag"
         info "dry run: nothing changed"
         return 0
     fi
 
-    if [ -n "$version" ] && [ "$current_version" != "$version" ]; then
-        info "bumping $MANIFEST from $current_version to $version"
-        cargo set-version --package oas2mcp "$version"
-        [ "$(manifest_version)" = "$version" ] || die "failed to write the version to $MANIFEST"
-    fi
-
-    if [ -n "$chart" ]; then
-        if [ "$current_chart" != "$chart" ]; then
-            info "bumping $CHART from $current_chart to $chart"
-            set_chart_version "$chart"
-            [ "$(chart_version)" = "$chart" ] || die "failed to write the version to $CHART"
-        fi
-
-        if [ "$current_app" != "$app_target" ]; then
-            info "pointing appVersion at $app_target"
-            set_chart_app_version "$app_target"
-            [ "$(chart_app_version)" = "$app_target" ] || die "failed to write appVersion to $CHART"
-        fi
-
-        # An rc must not become what the docs tell people to install.
-        if [[ "$chart" != *-* ]]; then
-            info "pinning the install commands to chart $chart"
-            set_chart_install_version "$chart"
-        fi
-
-        info "regenerating the chart README"
-        helm-docs --chart-search-root=charts
-    fi
+    case "$artefact" in
+        app) release_app "$current" "$version" ;;
+        chart) release_chart "$current" "$version" "$current_app" "$app_target" ;;
+    esac
 
     if [ -n "$(git status --porcelain)" ]; then
         info "committing: $subject"
@@ -299,15 +332,13 @@ main() {
         git commit --quiet --message "$subject"
     fi
 
-    for tag in "${tags[@]}"; do
-        info "tagging $tag"
-        git tag --annotate "$tag" --message "$tag"
-    done
+    info "tagging $tag"
+    git tag --annotate "$tag" --message "$tag"
 
-    local push=(git push --atomic origin "$BRANCH" "${tags[@]}")
+    local push=(git push --atomic origin "$BRANCH" "$tag")
     local reply=""
     if [ -t 0 ]; then
-        printf 'push %s and %s to origin? this publishes the release. [y/N] ' "$BRANCH" "${tags[*]}"
+        printf 'push %s and %s to origin? this publishes the release. [y/N] ' "$BRANCH" "$tag"
         read -r reply || reply=""
     else
         info "no terminal to ask on"
@@ -316,15 +347,15 @@ main() {
     case "$reply" in
         y | Y | yes | YES) ;;
         *)
-            info "not pushed; the commit and tags stay local. Publish with:"
+            info "not pushed; the commit and tag stay local. Publish with:"
             printf '  %s\n' "${push[*]}"
             return 0
             ;;
     esac
 
-    info "pushing $BRANCH and ${tags[*]}"
+    info "pushing $BRANCH and $tag"
     "${push[@]}"
-    info "pushed ${tags[*]}; the release and chart workflows publish from the tags"
+    info "pushed $tag; the $([ "$artefact" = app ] && echo release || echo chart) workflow publishes from it"
 }
 
 main "$@"
