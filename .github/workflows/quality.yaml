@@ -52,7 +52,7 @@ jobs:
         with:
           version: 2026.12.4
           cache: false
-          install_args: rust task
+          install_args: helm rust task
 
       - name: cache cargo build artifacts
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0  # v2.9.3
@@ -61,6 +61,9 @@ jobs:
 
       - name: run the test suite
         run: task test
+
+      - name: check what the chart renders
+        run: task chart:test
 
   docs-test:
     name: docs-test
