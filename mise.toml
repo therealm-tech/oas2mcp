@@ -17,10 +17,15 @@ rust = { version = "1.100.1", components = [
   "clippy",
   "llvm-tools",
 ], profile = "minimal" }
+shellcheck = "0.12.0"
 task = "3.55.0"
 # The version trivy-action runs in `security` and `build` (`TRIVY_VERSION`): one Trivy, one ruleset.
 trivy = "0.77.0"
+zizmor = "1.33.1"
 
 [settings]
 lockfile = true
 disable_backends = ["asdf", "vfox"]
+
+[hooks]
+enter = "task setup"

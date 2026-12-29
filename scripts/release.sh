@@ -58,7 +58,7 @@ die() {
 }
 
 require_semver() {
-    printf '%s' "$1" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$' ||
+    grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$' <<<"$1" ||
         die "not a SemVer version: $1"
 }
 
@@ -127,7 +127,7 @@ latest_app_version() {
 
     while IFS= read -r tag; do
         # appVersion must name a stable image; rc tags are skipped.
-        if printf '%s' "$tag" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+        if grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$' <<<"$tag"; then
             printf '%s' "${tag#v}"
             return 0
         fi

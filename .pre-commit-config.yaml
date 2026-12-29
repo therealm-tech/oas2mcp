@@ -42,24 +42,6 @@ repos:
           - --strict
         exclude: ^charts/[^/]+/templates/
 
-  - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: 745eface02aef23e168a8afb6b5737818efbea95  # frozen: v0.11.0.1
-    hooks:
-      - id: shellcheck
-
-  - repo: https://github.com/zizmorcore/zizmor-pre-commit
-    rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8  # frozen: v1.33.1
-    hooks:
-      - id: zizmor
-        # `--offline`: with a GitHub token in the environment zizmor runs its
-        # online audits, which fail without network or on a revoked token.
-        # `--strict-collection`: a workflow breaking the schema fails instead of
-        # being skipped. `args` replaces the hook's own `--no-progress`.
-        args:
-          - --offline
-          - --strict-collection
-          - --no-progress
-
   - repo: local
     hooks:
       - id: no-co-authors
@@ -77,6 +59,31 @@ repos:
         language: system
         files: ^mise\.toml$
         pass_filenames: false
+
+      - id: shellcheck
+        name: shellcheck
+        entry: shellcheck
+        language: system
+        types:
+          - shell
+
+      # `--offline`: with a GitHub token in the environment zizmor runs its
+      # online audits, which fail without network or on a revoked token.
+      # `--strict-collection`: a workflow breaking the schema fails instead of
+      # being skipped.
+      - id: zizmor
+        name: zizmor
+        entry: zizmor --offline --strict-collection --no-progress
+        language: system
+        files: (^|/)(\.github/(workflows/[^/]+|dependabot)\.ya?ml|action\.ya?ml|\.pre-commit-(config|hooks)\.ya?ml)$
+        require_serial: true
+
+      - id: hadolint
+        name: hadolint
+        entry: hadolint
+        language: system
+        types:
+          - dockerfile
 
       - id: cargo-fmt
         name: cargo fmt
@@ -145,11 +152,3 @@ repos:
         language: system
         files: ^docs/
         pass_filenames: false
-
-  - repo: https://github.com/hadolint/hadolint
-    rev: 2eece55955ced00200be9729e9728cb7dacca505  # frozen: v2.15.1
-    hooks:
-      # `language: system` — needs the `hadolint` binary on PATH (installed in CI).
-      - id: hadolint
-        args:
-          - --no-color

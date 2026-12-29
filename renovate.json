@@ -125,11 +125,6 @@
       "versioning": "docker"
     },
     {
-      "description": "The hadolint hook runs the `hadolint` binary `mise.toml` pins: the hook revision and the binary stay on one release",
-      "matchDepNames": ["hadolint", "hadolint/hadolint"],
-      "groupName": "hadolint"
-    },
-    {
       "description": "The Trivy `mise.toml` pins for the pre-commit hook and the one trivy-action runs through its `version` input stay on one release: one Trivy, one ruleset",
       "matchDepNames": ["trivy", "aquasecurity/trivy", "aquasecurity/trivy-action"],
       "groupName": "trivy"

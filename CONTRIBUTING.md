@@ -42,7 +42,8 @@ mise install
 task setup
 ```
 
-`task setup` installs the documentation site's dependencies and the git hooks;
+`task setup` installs the documentation site's dependencies and the git hooks,
+and a shell with mise activated reruns it on entering the repository;
 `task --list` shows the other tasks. Docker is the one prerequisite mise does
 not cover, needed only by the end-to-end suite.
 
