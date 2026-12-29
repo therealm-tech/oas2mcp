@@ -14,6 +14,7 @@ use anyhow::{Context as _, bail};
 use url::Url;
 
 use crate::cli::{Cli, SigningAlg, UpstreamGrant};
+use crate::secret::Secret;
 
 pub use assertion::AssertionConfig;
 pub use key::SigningKey;
@@ -27,7 +28,7 @@ const DEFAULT_ASSERTION_LIFETIME: Duration = Duration::from_secs(60);
 /// How the client authenticates itself to the token endpoint.
 pub enum ClientAuth {
     /// RFC 6749 §2.3.1 — a shared secret, sent over HTTP Basic.
-    Secret(String),
+    Secret(Secret),
     /// RFC 7523 §2.2 — a JWT assertion signed with the client's private key.
     PrivateKeyJwt {
         assertion: AssertionConfig,
@@ -112,7 +113,7 @@ struct GrantFlags<'a> {
     prefix: &'static str,
     token_url: Url,
     client_id: Option<&'a String>,
-    client_secret: Option<&'a String>,
+    client_secret: Option<&'a Secret>,
     private_key: Option<&'a PathBuf>,
     key_id: Option<&'a String>,
     signing_alg: SigningAlg,

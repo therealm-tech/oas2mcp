@@ -13,6 +13,7 @@ use url::Url;
 
 use crate::key_length::DEFAULT_MIN_RSA_KEY_BITS;
 use crate::rename::{DEFAULT_MAX_NAME_LEN, RenameRule};
+use crate::secret::Secret;
 
 /// Signature algorithm for the JWT client assertions of RFC 7523. Only
 /// asymmetric algorithms are offered: RFC 7523 §2.2 permits a MAC, but an HMAC
@@ -141,9 +142,10 @@ pub struct Cli {
         global = true,
         long = "openapi-header",
         env = "OPENAPI_HEADERS",
+        hide_env_values = true,
         value_delimiter = '\n'
     )]
-    pub openapi_headers: Vec<String>,
+    pub openapi_headers: Vec<Secret>,
 
     /// Re-fetch the OpenAPI document from `--openapi-url` on this interval and
     /// rebuild the exposed tool set (e.g. `30s`, `5m`, `1h`). Omit to load the
@@ -200,9 +202,10 @@ pub struct Cli {
         global = true,
         long = "openapi-oauth-client-secret",
         env = "OPENAPI_OAUTH_CLIENT_SECRET",
+        hide_env_values = true,
         conflicts_with = "openapi_oauth_private_key"
     )]
-    pub openapi_oauth_client_secret: Option<String>,
+    pub openapi_oauth_client_secret: Option<Secret>,
 
     /// Path to a PEM file holding the client's private key, to authenticate the
     /// document-fetch grant with a signed JWT assertion instead of a shared
@@ -302,9 +305,10 @@ pub struct Cli {
         global = true,
         long = "header",
         env = "UPSTREAM_HEADERS",
+        hide_env_values = true,
         value_delimiter = '\n'
     )]
-    pub headers: Vec<String>,
+    pub headers: Vec<Secret>,
 
     /// OAuth 2.0 token endpoint for the `client_credentials` grant used to
     /// authenticate **upstream API calls**. When set, every proxied tool call
@@ -339,9 +343,10 @@ pub struct Cli {
         global = true,
         long = "upstream-oauth-client-secret",
         env = "UPSTREAM_OAUTH_CLIENT_SECRET",
+        hide_env_values = true,
         conflicts_with = "upstream_oauth_private_key"
     )]
-    pub upstream_oauth_client_secret: Option<String>,
+    pub upstream_oauth_client_secret: Option<Secret>,
 
     /// Path to a PEM file holding the client's private key, to authenticate the
     /// upstream-API grant with a signed JWT assertion instead of a shared secret
@@ -961,6 +966,44 @@ impl Cli {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn debug_renders_no_credential() {
+        let cli = Cli::try_parse_from([
+            "oas2mcp",
+            "--openapi-header",
+            "Authorization: Bearer hunter2",
+            "--header",
+            "Authorization: Bearer hunter2",
+            "--openapi-oauth-client-secret",
+            "hunter2",
+            "--upstream-oauth-client-secret",
+            "hunter2",
+        ])
+        .expect("CLI parses");
+
+        let rendered = format!("{cli:?}");
+
+        assert!(!rendered.contains("hunter2"), "{rendered}");
+    }
+
+    #[test]
+    fn help_hides_the_value_of_every_credential_variable() {
+        let command = <Cli as clap::CommandFactory>::command();
+
+        let shown: Vec<_> = command
+            .get_arguments()
+            .filter(|arg| {
+                arg.get_env().is_some_and(|env| {
+                    env.to_string_lossy().ends_with("CLIENT_SECRET")
+                        || env == "OPENAPI_HEADERS"
+                        || env == "UPSTREAM_HEADERS"
+                }) && !arg.is_hide_env_values_set()
+            })
+            .collect();
+
+        assert!(shown.is_empty(), "{shown:?}");
+    }
 
     #[test]
     fn valid_operation_regex_is_compiled() {
