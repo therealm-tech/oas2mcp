@@ -115,18 +115,22 @@ repos:
         files: ^charts/.*/(values\.yaml|Chart\.yaml|README\.md(\.gotmpl)?)$
         pass_filenames: false
 
-      # Named targets rather than `.`, which would also scan the Dockerfiles
-      # npm packages ship under `docs/node_modules`. The chart is only checked
-      # once rendered with `values-lint.yaml`; `.trivy/` holds the parameters.
-      - id: trivy-config
-        name: trivy config
-        entry: >-
-          bash -c 'for target in Dockerfile charts/oas2mcp; do
-          trivy config --quiet --exit-code 1
-          --helm-values charts/oas2mcp/values-lint.yaml --config-data .trivy "$target" || exit 1;
-          done'
+      - id: trivy-dockerfile
+        name: trivy config (Dockerfile)
+        entry: trivy config --exit-code 1 Dockerfile
         language: system
-        files: ^(Dockerfile|charts/oas2mcp/|\.trivy/|\.trivyignore$)
+        files: ^(Dockerfile|\.trivyignore)$
+        pass_filenames: false
+
+      # The chart is only checked once rendered with `values-lint.yaml`:
+      # without the values its templates require, Trivy skips it and exits 0.
+      - id: trivy-chart
+        name: trivy config (chart)
+        entry: >-
+          trivy config --exit-code 1 --config-data .trivy/data
+          --helm-values charts/oas2mcp/values-lint.yaml charts/oas2mcp
+        language: system
+        files: ^((charts/oas2mcp|\.trivy/data)/|\.trivyignore$)
         pass_filenames: false
 
       # Biome from the docs site's own lockfile rather than biomejs/pre-commit,

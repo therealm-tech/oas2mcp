@@ -9,8 +9,8 @@ oas2mcp:
   # -- Number of server replicas.
   replicaCount: 1
 
-  # -- Number of old ReplicaSets the Deployment keeps for rollback.
-  revisionHistoryLimit: 0
+  # -- Number of old ReplicaSets the Deployment keeps for rollback. `0` keeps none.
+  revisionHistoryLimit: 3
 
   image:
     # -- Container image repository.
