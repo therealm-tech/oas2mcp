@@ -5,7 +5,7 @@ description = "End-to-end suite of oas2mcp and its sandbox API"
 requires-python = ">=3.15"
 dependencies = [
     "cryptography==51.0.1",
-    "fastapi==0.170.2",
+    "fastapi==0.170.9",
     "pyjwt==2.15.1",
     "uvicorn==0.58.0",
 ]
